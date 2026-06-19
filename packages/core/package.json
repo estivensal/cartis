@@ -1,6 +1,6 @@
 {
   "name": "@cartis/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Framework-agnostic, zero-dependency engine for headless tables and charts.",
   "license": "MIT",
   "type": "module",

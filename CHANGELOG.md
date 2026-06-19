@@ -4,9 +4,17 @@ All notable changes to `@cartis/core` and `@cartis/react`. Format loosely follow
 [Keep a Changelog](https://keepachangelog.com/); the library is pre-1.0, so minor
 versions may include breaking changes until 1.0.
 
-## 0.1.0 — unreleased
+## 0.1.1
 
-First tagged pre-release. Everything below ships in this version.
+Maintenance release — no public API or runtime behavior changes.
+
+- Tooling: ESLint (flat config) + Prettier, split CI checks (`lint`/`typecheck`/`test`/`build`),
+  GitHub Pages deploy for the showcase, `prepublishOnly` test gate.
+- Internal: codebase-wide formatting pass and a few behavior-neutral refactors.
+
+## 0.1.0
+
+First pre-release. Everything below ships in this version.
 
 ### `@cartis/core` (engine — zero deps, no React/DOM)
 
