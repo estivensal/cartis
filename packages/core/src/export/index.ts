@@ -61,7 +61,7 @@ function escapeCSV(field: string, delimiter: string): string {
 export function toCSV<T>(
   rows: readonly T[],
   columns: readonly ExportColumn<T>[],
-  options: CSVOptions = {},
+  options: CSVOptions = {}
 ): string {
   const { delimiter = ",", includeHeader = true, eol = "\r\n", bom = false } = options;
   const cols = valueColumns(columns);
@@ -71,9 +71,7 @@ export function toCSV<T>(
     lines.push(cols.map((c) => escapeCSV(c.header, delimiter)).join(delimiter));
   }
   for (const row of rows) {
-    lines.push(
-      cols.map((c) => escapeCSV(stringify(c.getValue(row)), delimiter)).join(delimiter),
-    );
+    lines.push(cols.map((c) => escapeCSV(stringify(c.getValue(row)), delimiter)).join(delimiter));
   }
   return (bom ? "\uFEFF" : "") + lines.join(eol);
 }
@@ -86,7 +84,7 @@ export function toCSV<T>(
 export function toJSON<T>(
   rows: readonly T[],
   columns: readonly ExportColumn<T>[],
-  options: JSONExportOptions = {},
+  options: JSONExportOptions = {}
 ): string {
   const cols = valueColumns(columns);
   const out = rows.map((row) => {

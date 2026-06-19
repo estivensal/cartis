@@ -72,9 +72,7 @@ export function ScatterChart<T>(props: ScatterChartProps<T>): ReactNode {
               {layout.data.map((row, i) => {
                 const v = sl.bands[i]?.top;
                 if (v == null) return null;
-                return (
-                  <circle key={i} cx={layout.xAt(i)} cy={yAt(v)} r={radiusFor(s, row, i)} />
-                );
+                return <circle key={i} cx={layout.xAt(i)} cy={yAt(v)} r={radiusFor(s, row, i)} />;
               })}
             </g>
           );

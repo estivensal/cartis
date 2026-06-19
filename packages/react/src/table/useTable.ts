@@ -86,7 +86,7 @@ export function useTable<T>(options: UseTableOptions<T>): TableInstance<T> {
     const current = serializeTableState(table.getState()) as Record<string, unknown>;
     const next = controlled as Record<string, unknown>;
     const differs = Object.keys(next).some(
-      (k) => JSON.stringify(next[k]) !== JSON.stringify(current[k]),
+      (k) => JSON.stringify(next[k]) !== JSON.stringify(current[k])
     );
     if (differs) applyTableState(table, controlled);
   }, [table, controlled]);
@@ -106,6 +106,6 @@ export function useRowData<T>(table: TableInstance<T>, id: RowId): T | undefined
   return useSyncExternalStore(
     (cb) => table.subscribeRow(id, cb),
     () => table.getRowById(id),
-    () => table.getRowById(id),
+    () => table.getRowById(id)
   );
 }

@@ -12,7 +12,7 @@
  */
 export function memo<TDeps extends readonly unknown[], R>(
   getDeps: () => TDeps,
-  compute: (deps: TDeps) => R,
+  compute: (deps: TDeps) => R
 ): () => R {
   let lastDeps: TDeps | undefined;
   let lastResult: R;

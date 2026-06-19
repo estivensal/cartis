@@ -14,7 +14,7 @@ export interface CopyOptions {
  */
 export async function copyRowsToClipboard<T>(
   table: TableInstance<T>,
-  options: CopyOptions = {},
+  options: CopyOptions = {}
 ): Promise<string> {
   const { onlySelected = true, includeHeader = true } = options;
   const selectedCount = table.getSelectedCount();

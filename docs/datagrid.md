@@ -64,7 +64,7 @@ Read selection off the instance via `onTableReady` if you need it externally.
 - `searchable` — toolbar search box over all searchable columns.
 - `filterable` — a "Filters" toggle + a filter row. A column is filterable when
   its def has `filter`. Built-in kinds: `text | number | select | date |
-  boolean`, or a custom `(value, filterValue, row) => boolean` predicate.
+boolean`, or a custom `(value, filterValue, row) => boolean` predicate.
 
 ```ts
 { accessorKey: "status", header: "Status", filter: "select" }   // faceted dropdown
@@ -81,9 +81,9 @@ Read selection off the instance via `onTableReady` if you need it externally.
     { accessorKey: "revenue", header: "Revenue", aggregate: "sum", align: "right" },
     { accessorKey: "margin", header: "Margin", aggregate: "avg", align: "right" },
   ]}
-  groupable          // "Group" menu + group pills
+  groupable // "Group" menu + group pills
   groupBy={["sector"]} // initial grouping
-  showFooter         // grand-total row
+  showFooter // grand-total row
 />
 ```
 
@@ -95,11 +95,11 @@ custom `(values, rows) => unknown` reducer. Group rows and the footer both use i
 ```tsx
 <DataGrid
   data={rows}
-  columns={cols}     // set `pin: "left" | "right"` on a column to freeze it
-  resizable          // drag edges; double-click auto-fits
-  reorderable        // drag headers
-  columnMenu         // show/hide columns
-  densityMenu        // compact / normal / comfortable
+  columns={cols} // set `pin: "left" | "right"` on a column to freeze it
+  resizable // drag edges; double-click auto-fits
+  reorderable // drag headers
+  columnMenu // show/hide columns
+  densityMenu // compact / normal / comfortable
   density="compact"
 />
 ```
@@ -181,9 +181,11 @@ Renders indented, expandable rows.
 <DataGrid
   data={rows}
   columns={cols}
-  live              // each row subscribes to its own id — only changed rows re-render
-  flashOnChange     // flash cells green/red on value change
-  onTableReady={(table) => stream.on("tick", (t) => table.enqueue({ update: [t] }, { silent: true }))}
+  live // each row subscribes to its own id — only changed rows re-render
+  flashOnChange // flash cells green/red on value change
+  onTableReady={(table) =>
+    stream.on("tick", (t) => table.enqueue({ update: [t] }, { silent: true }))
+  }
 />
 ```
 

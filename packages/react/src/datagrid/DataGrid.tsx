@@ -1,6 +1,13 @@
 import { Fragment, useId, useState, type CSSProperties, type ReactNode } from "react";
 import { useEffect, useRef } from "react";
-import { buildTreeModel, toCSV, toJSON, type ResolvedColumn, type RowId, type TableInstance } from "@cartis/core";
+import {
+  buildTreeModel,
+  toCSV,
+  toJSON,
+  type ResolvedColumn,
+  type RowId,
+  type TableInstance,
+} from "@cartis/core";
 import { useTable, useRowData, type ReactColumnDef, type CellContext } from "../table/useTable";
 import { FlashValue } from "./FlashValue";
 import { useColumnResize } from "./useColumnResize";
@@ -179,7 +186,8 @@ export function DataGrid<T>({
     setOpenDetail((prev) => {
       const next = new Set(prev);
       const k = String(id);
-      next.has(k) ? next.delete(k) : next.add(k);
+      if (next.has(k)) next.delete(k);
+      else next.add(k);
       return next;
     });
 
@@ -222,7 +230,7 @@ export function DataGrid<T>({
           visible
             .slice(c1, c2 + 1)
             .map((col) => String(col.getValue(row) ?? ""))
-            .join("\t"),
+            .join("\t")
         );
       }
       if (typeof navigator !== "undefined" && navigator.clipboard) {
@@ -275,7 +283,7 @@ export function DataGrid<T>({
     id: RowId,
     rowIndex: number,
     colIndex: number,
-    tree?: TreeControl | null,
+    tree?: TreeControl | null
   ): ReactNode {
     const def = col.def as ReactColumnDef<T>;
     const value = col.getValue(row);
@@ -290,7 +298,10 @@ export function DataGrid<T>({
       (navEnabled && nav.inRange(rowIndex, colIndex) ? " ct-cell--range" : "");
     const inner =
       col.editable && onCellEdit ? (
-        <EditableCell ctx={ctx} onCommit={(v) => onCellEdit({ row, rowId: id, column: def, value: v })} />
+        <EditableCell
+          ctx={ctx}
+          onCommit={(v) => onCellEdit({ row, rowId: id, column: def, value: v })}
+        />
       ) : def.cell ? (
         def.cell(ctx)
       ) : (
@@ -319,7 +330,14 @@ export function DataGrid<T>({
       inner
     );
     return (
-      <td key={col.id} className={cls} data-col={col.id} data-align={col.align} style={style} {...navProps}>
+      <td
+        key={col.id}
+        className={cls}
+        data-col={col.id}
+        data-align={col.align}
+        style={style}
+        {...navProps}
+      >
         {flashOnChange ? <FlashValue value={value}>{content}</FlashValue> : content}
       </td>
     );
@@ -351,7 +369,10 @@ export function DataGrid<T>({
                   e.preventDefault();
                   const from = dragRow.current;
                   if (from != null && from !== id) {
-                    onRowReorder(from, table.getRowModel().findIndex((r) => table.getRowId(r) === id));
+                    onRowReorder(
+                      from,
+                      table.getRowModel().findIndex((r) => table.getRowId(r) === id)
+                    );
                   }
                   dragRow.current = null;
                 }
@@ -383,7 +404,10 @@ export function DataGrid<T>({
             </td>
           )}
           {selectable && (
-            <td className="ct-td ct-td--checkbox ct-cell--pin-left" style={{ position: "sticky", left: 0, zIndex: 2 }}>
+            <td
+              className="ct-td ct-td--checkbox ct-cell--pin-left"
+              style={{ position: "sticky", left: 0, zIndex: 2 }}
+            >
               <input
                 type="checkbox"
                 className="ct-checkbox"
@@ -395,7 +419,7 @@ export function DataGrid<T>({
             </td>
           )}
           {visible.map((col, colIndex) =>
-            renderCell(col, row, id, rowIndex, colIndex, colIndex === 0 ? tree : null),
+            renderCell(col, row, id, rowIndex, colIndex, colIndex === 0 ? tree : null)
           )}
         </tr>
         {detailOpen && (
@@ -470,9 +494,15 @@ export function DataGrid<T>({
         <Table className="ct-table">
           <THead className="ct-thead">
             <tr>
-              {hasDetail && <th className="ct-th ct-th--expander" scope="col" aria-label="Expand" />}
+              {hasDetail && (
+                <th className="ct-th ct-th--expander" scope="col" aria-label="Expand" />
+              )}
               {selectable && (
-                <th className="ct-th ct-th--checkbox ct-cell--pin-left" scope="col" style={{ position: "sticky", left: 0, zIndex: 3 }}>
+                <th
+                  className="ct-th ct-th--checkbox ct-cell--pin-left"
+                  scope="col"
+                  style={{ position: "sticky", left: 0, zIndex: 3 }}
+                >
                   <input
                     type="checkbox"
                     className="ct-checkbox"
@@ -502,12 +532,16 @@ export function DataGrid<T>({
                     style={{ ...(w ? { width: w, minWidth: w } : null), ...stickyStyle(col, true) }}
                     data-col={col.id}
                     data-align={col.align}
-                    aria-sort={active === "asc" ? "ascending" : active === "desc" ? "descending" : undefined}
+                    aria-sort={
+                      active === "asc" ? "ascending" : active === "desc" ? "descending" : undefined
+                    }
                     {...dragProps}
                   >
                     <span
                       className="ct-th__label"
-                      onClick={col.sortable ? (e) => table.toggleSort(col.id, e.shiftKey) : undefined}
+                      onClick={
+                        col.sortable ? (e) => table.toggleSort(col.id, e.shiftKey) : undefined
+                      }
                     >
                       <span>{renderHeader(col)}</span>
                       {col.sortable && (
@@ -534,7 +568,11 @@ export function DataGrid<T>({
                 {visible.map((col) => {
                   const fv = table.getColumnFilter(col.id);
                   return (
-                    <th key={col.id} className={"ct-filter-cell" + pinClass(col)} style={stickyStyle(col, true)}>
+                    <th
+                      key={col.id}
+                      className={"ct-filter-cell" + pinClass(col)}
+                      style={stickyStyle(col, true)}
+                    >
                       {col.filter != null && (
                         <div className="ct-filter-wrap">
                           <ColumnFilterInput
@@ -571,7 +609,7 @@ export function DataGrid<T>({
                     hasChildren: tr.hasChildren,
                     expanded: tr.expanded,
                     onToggle: () => toggleTree(tr.id),
-                  }),
+                  })
               )
             ) : gridRows.length === 0 ? (
               <tr>
@@ -596,21 +634,21 @@ export function DataGrid<T>({
                       ))(++leaf)
                   ) : (
                     <tr key={"g" + i} className="ct-group-row">
-                    <td className="ct-group-cell" colSpan={colSpan}>
-                      <button
-                        type="button"
-                        className="ct-group-toggle"
-                        style={{ paddingLeft: `${0.5 + r.depth * 1.25}rem` }}
-                        onClick={() => table.toggleExpanded(r.key)}
-                      >
-                        <span className="ct-group-chevron">{r.expanded ? "▾" : "▸"}</span>
-                        <strong>{String(r.value)}</strong>
-                        <span className="ct-muted">({r.count})</span>
-                        {groupAggregates(r.aggregates)}
-                      </button>
-                    </td>
-                  </tr>
-                  ),
+                      <td className="ct-group-cell" colSpan={colSpan}>
+                        <button
+                          type="button"
+                          className="ct-group-toggle"
+                          style={{ paddingLeft: `${0.5 + r.depth * 1.25}rem` }}
+                          onClick={() => table.toggleExpanded(r.key)}
+                        >
+                          <span className="ct-group-chevron">{r.expanded ? "▾" : "▸"}</span>
+                          <strong>{String(r.value)}</strong>
+                          <span className="ct-muted">({r.count})</span>
+                          {groupAggregates(r.aggregates)}
+                        </button>
+                      </td>
+                    </tr>
+                  )
                 );
               })()
             )}
@@ -621,14 +659,24 @@ export function DataGrid<T>({
               <tr>
                 {hasDetail && <td className="ct-td--expander" />}
                 {selectable && (
-                  <td className="ct-td--checkbox ct-cell--pin-left" style={{ position: "sticky", left: 0, zIndex: 3 }} />
+                  <td
+                    className="ct-td--checkbox ct-cell--pin-left"
+                    style={{ position: "sticky", left: 0, zIndex: 3 }}
+                  />
                 )}
                 {visible.map((col) => (
-                  <td key={col.id} className={"ct-td ct-tfoot__cell" + pinClass(col)} data-align={col.align} style={stickyStyle(col, true)}>
+                  <td
+                    key={col.id}
+                    className={"ct-td ct-tfoot__cell" + pinClass(col)}
+                    data-align={col.align}
+                    style={stickyStyle(col, true)}
+                  >
                     {col.aggregate != null && footer![col.id] != null && (
                       <>
                         <span className="ct-tfoot__label">{aggLabel(col)}</span>
-                        <span className="ct-tfoot__value">{renderFooter(col, footer![col.id])}</span>
+                        <span className="ct-tfoot__value">
+                          {renderFooter(col, footer![col.id])}
+                        </span>
                       </>
                     )}
                   </td>
@@ -663,7 +711,14 @@ export function DataGrid<T>({
 
       {menu && rowContextMenu && (
         <>
-          <div className="ct-ctx__backdrop" onClick={() => setMenu(null)} onContextMenu={(e) => { e.preventDefault(); setMenu(null); }} />
+          <div
+            className="ct-ctx__backdrop"
+            onClick={() => setMenu(null)}
+            onContextMenu={(e) => {
+              e.preventDefault();
+              setMenu(null);
+            }}
+          />
           <div className="ct-ctx" role="menu" style={{ left: menu.x, top: menu.y }}>
             {rowContextMenu(menu.row).map((item, i) => (
               <button

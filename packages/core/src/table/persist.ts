@@ -3,12 +3,7 @@
 // JSON-able snapshot and restore it — for "saved views", localStorage, or URL
 // sync. Data/selection are excluded (transient / row-identity bound).
 
-import type {
-  ColumnFilter,
-  ColumnPinning,
-  SortState,
-  TableState,
-} from "../types";
+import type { ColumnFilter, ColumnPinning, SortState, TableState } from "../types";
 import type { TableInstance } from "./store";
 
 /** The persistable slice of table state (no data, no selection). */
@@ -48,7 +43,7 @@ export function applyTableState<T>(table: TableInstance<T>, snap: TableStateSnap
   table.setState((prev) => ({
     ...prev,
     ...snap,
-    sort: snap.sortBy ? snap.sortBy[0] ?? null : prev.sort,
+    sort: snap.sortBy ? (snap.sortBy[0] ?? null) : prev.sort,
   }));
 }
 

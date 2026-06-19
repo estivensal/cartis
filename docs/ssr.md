@@ -51,11 +51,11 @@ after mount.
 
 ## What can run on the server
 
-| API | Server-safe import | Server-safe to *call* |
-|-----|--------------------|-----------------------|
-| `@cartis/core` (everything) | ✅ | ✅ — pure logic, no DOM |
-| `@cartis/core/chart` math | ✅ | ✅ — scales/geometry are pure |
-| `toCSV` / `toJSON` | ✅ | ✅ — string serializers |
-| `createTable` | ✅ | ✅ — `enqueue`/`flush` fall back gracefully without rAF |
-| `useTable` / `DataGrid` / charts | ✅ | ❌ — client components (need mount) |
-| `exportChartPNG/SVG`, clipboard | ✅ | ❌ — require the DOM at call time |
+| API                              | Server-safe import | Server-safe to _call_                                   |
+| -------------------------------- | ------------------ | ------------------------------------------------------- |
+| `@cartis/core` (everything)      | ✅                 | ✅ — pure logic, no DOM                                 |
+| `@cartis/core/chart` math        | ✅                 | ✅ — scales/geometry are pure                           |
+| `toCSV` / `toJSON`               | ✅                 | ✅ — string serializers                                 |
+| `createTable`                    | ✅                 | ✅ — `enqueue`/`flush` fall back gracefully without rAF |
+| `useTable` / `DataGrid` / charts | ✅                 | ❌ — client components (need mount)                     |
+| `exportChartPNG/SVG`, clipboard  | ✅                 | ❌ — require the DOM at call time                       |

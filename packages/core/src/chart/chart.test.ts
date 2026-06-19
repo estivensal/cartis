@@ -374,7 +374,11 @@ describe("geometry: barRects", () => {
 
 describe("geometry: monotoneSegments", () => {
   it("emits one bezier per interval", () => {
-    const pts = linePoints([0, 10, 5, 20], (i) => i * 10, (v) => v);
+    const pts = linePoints(
+      [0, 10, 5, 20],
+      (i) => i * 10,
+      (v) => v
+    );
     const segs = monotoneSegments(pts);
     expect(segs).toHaveLength(3);
     expect(segs[0]!.x0).toBe(0);

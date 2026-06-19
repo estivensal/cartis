@@ -1,6 +1,6 @@
 # Headless usage
 
-`@cartis/core` owns the *logic and state*; it knows nothing about React or the DOM.
+`@cartis/core` owns the _logic and state_; it knows nothing about React or the DOM.
 `@cartis/react`'s `useTable` binds that store to React via `useSyncExternalStore`.
 You render the markup — the hook gives you referentially-stable, memoized models.
 
@@ -19,32 +19,35 @@ controlled `state`. The returned `TableInstance<T>` is the full API.
 ### Reading data
 
 ```ts
-table.getPageRows();      // current page (filtered + sorted), stable identity
-table.getRowModel();      // full filtered + sorted set — the virtualization entry point
-table.getFilteredRows();  // filtered, pre-sort
-table.getGridRows();      // flat render model: group headers + leaves (or page leaves)
-table.getVisibleColumns();// left-pinned → center → right-pinned, in display order
-table.getColumns();       // all resolved columns (for a columns/visibility menu)
-table.getState();         // the full TableState snapshot
+table.getPageRows(); // current page (filtered + sorted), stable identity
+table.getRowModel(); // full filtered + sorted set — the virtualization entry point
+table.getFilteredRows(); // filtered, pre-sort
+table.getGridRows(); // flat render model: group headers + leaves (or page leaves)
+table.getVisibleColumns(); // left-pinned → center → right-pinned, in display order
+table.getColumns(); // all resolved columns (for a columns/visibility menu)
+table.getState(); // the full TableState snapshot
 ```
 
 Every derived model is memoized (1-slot, `Object.is`) — calling `getRowModel()`
-twice without an intervening state change returns the *same array reference*, so
+twice without an intervening state change returns the _same array reference_, so
 it's safe to feed straight into virtualization or `React.memo`.
 
 ### Sorting
 
 ```ts
-table.setSort("revenue");                 // tri-state: asc → desc → off (single column)
-table.toggleSort("revenue", true);        // additive (shift-click) — cycle within the priority list
-table.getSortBy();                        // SortState[] — ordered keys, primary first
-table.setSortBy([{ id: "sector", dir: "asc" }, { id: "revenue", dir: "desc" }]);
+table.setSort("revenue"); // tri-state: asc → desc → off (single column)
+table.toggleSort("revenue", true); // additive (shift-click) — cycle within the priority list
+table.getSortBy(); // SortState[] — ordered keys, primary first
+table.setSortBy([
+  { id: "sector", dir: "asc" },
+  { id: "revenue", dir: "desc" },
+]);
 ```
 
 ### Filtering, paging, selection
 
 ```ts
-table.setQuery("acme");                   // global search + reset to page 0
+table.setQuery("acme"); // global search + reset to page 0
 table.setColumnFilter("status", ["open"]); // per-column (shape depends on filter kind)
 table.clearColumnFilters();
 
@@ -53,7 +56,7 @@ table.setPageSize(50);
 
 table.toggleRow(id);
 table.toggleAllOnPage();
-table.selectAllFiltered();                // O(1) — survives filter changes
+table.selectAllFiltered(); // O(1) — survives filter changes
 table.getSelectedRowModel();
 table.getSelectedCount();
 ```
@@ -74,7 +77,7 @@ table.setColumnPin("name", "left");
 table.setGroupBy(["sector"]);
 table.toggleGroupColumn("sector");
 table.toggleExpanded(groupKey);
-table.getFooterAggregates();              // per-column rollups over filtered rows
+table.getFooterAggregates(); // per-column rollups over filtered rows
 ```
 
 ## A minimal custom table

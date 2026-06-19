@@ -2,10 +2,10 @@
 
 Two packages, both pre-1.0 (`v0.1.0`):
 
-| Package | What it is | Dependencies |
-|---------|------------|--------------|
-| `@cartis/core` | Framework-agnostic engine: table store + selectors, comparator policy, selection, formatters, CSV/JSON export, and chart math (`@cartis/core/chart`). | **none** |
-| `@cartis/react` | React adapter: `useTable`, headless primitives, styled `DataGrid`, SVG/Canvas charts, virtualization. | `@cartis/core` + React 18 peer |
+| Package         | What it is                                                                                                                                            | Dependencies                   |
+| --------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| `@cartis/core`  | Framework-agnostic engine: table store + selectors, comparator policy, selection, formatters, CSV/JSON export, and chart math (`@cartis/core/chart`). | **none**                       |
+| `@cartis/react` | React adapter: `useTable`, headless primitives, styled `DataGrid`, SVG/Canvas charts, virtualization.                                                 | `@cartis/core` + React 18 peer |
 
 > Published under the `@cartis` scope: `@cartis/core` and `@cartis/react`.
 
@@ -42,14 +42,7 @@ const columns: ReactColumnDef<Company>[] = [
 
 export function Demo({ companies }: { companies: Company[] }) {
   return (
-    <DataGrid
-      data={companies}
-      columns={columns}
-      pageSize={10}
-      selectable
-      searchable
-      filterable
-    />
+    <DataGrid data={companies} columns={columns} pageSize={10} selectable searchable filterable />
   );
 }
 ```

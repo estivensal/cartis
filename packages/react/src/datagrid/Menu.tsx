@@ -56,7 +56,11 @@ export function Menu({ label, icon, active, badge, children, align = "right", ti
         {badge != null && badge > 0 && <span className="ct-tbtn__badge">{badge}</span>}
       </button>
       {open && (
-        <div className={"ct-menu__pop ct-menu__pop--" + align} role="menu" onClick={() => undefined}>
+        <div
+          className={"ct-menu__pop ct-menu__pop--" + align}
+          role="menu"
+          onClick={() => undefined}
+        >
           {children}
         </div>
       )}

@@ -32,7 +32,13 @@ export function DataGridPagination({
         {from}–{to} of {totalRows}
       </span>
       <div className="ct-pagination__pages">
-        <button type="button" className="ct-pagination__btn" onClick={() => onSetPage(page - 1)} disabled={page === 0} aria-label="Previous page">
+        <button
+          type="button"
+          className="ct-pagination__btn"
+          onClick={() => onSetPage(page - 1)}
+          disabled={page === 0}
+          aria-label="Previous page"
+        >
           <ChevronLeft />
         </button>
         {pageButtons(pageCount, page).map((i) => (
@@ -46,7 +52,13 @@ export function DataGridPagination({
             {i + 1}
           </button>
         ))}
-        <button type="button" className="ct-pagination__btn" onClick={() => onSetPage(page + 1)} disabled={page >= pageCount - 1} aria-label="Next page">
+        <button
+          type="button"
+          className="ct-pagination__btn"
+          onClick={() => onSetPage(page + 1)}
+          disabled={page >= pageCount - 1}
+          aria-label="Next page"
+        >
           <ChevronRight />
         </button>
       </div>

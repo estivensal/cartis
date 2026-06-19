@@ -17,7 +17,7 @@ Every cartesian chart takes `data: T[]`, an `x` accessor, and a `series` array:
 ```tsx
 <LineChart
   data={trend}
-  x={(row, i) => row.month}                 // string → band axis · number/Date → continuous
+  x={(row, i) => row.month} // string → band axis · number/Date → continuous
   series={[
     { label: "Revenue", value: (r) => r.revenue },
     { label: "Margin", value: (r) => r.margin, axis: "right", color: "var(--ct-chart-3)" },
@@ -30,18 +30,18 @@ x-axis kind is inferred from the first value; force it with `xType="time"` etc.
 
 ## Chart types
 
-| Component | Use for | Notable props |
-|-----------|---------|---------------|
-| `LineChart` | Trends over time/category | `curve`, `lineWidth`, `maxPoints` (LTTB downsample), `threshold` (color above/below a value), `band` (confidence), `errorBars` |
-| `AreaChart` | Volumes, stacked composition | `stacked`, `curve`, `opacity` |
-| `BarChart` | Categorical comparison | `stacked`, `horizontal`, `barGap` |
-| `CandlestickChart` | OHLC price | `upColor`/`downColor` |
-| `ScatterChart` | Correlation / bubbles | `ScatterSeries` with size accessor |
-| `PieChart` | Part-to-whole | `donut`, `value`, `label` |
-| `HeatmapChart` | Matrix density | color scale, cell tooltip |
-| `ComboChart` | Mixed marks on shared axes | `Mark[]` (`MarkType`: line/area/bar) |
-| `Sparkline` | Inline micro-trend (table cells) | minimal, no axes |
-| `Brush` | Range selector under a chart | `onChange` window |
+| Component          | Use for                          | Notable props                                                                                                                  |
+| ------------------ | -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| `LineChart`        | Trends over time/category        | `curve`, `lineWidth`, `maxPoints` (LTTB downsample), `threshold` (color above/below a value), `band` (confidence), `errorBars` |
+| `AreaChart`        | Volumes, stacked composition     | `stacked`, `curve`, `opacity`                                                                                                  |
+| `BarChart`         | Categorical comparison           | `stacked`, `horizontal`, `barGap`                                                                                              |
+| `CandlestickChart` | OHLC price                       | `upColor`/`downColor`                                                                                                          |
+| `ScatterChart`     | Correlation / bubbles            | `ScatterSeries` with size accessor                                                                                             |
+| `PieChart`         | Part-to-whole                    | `donut`, `value`, `label`                                                                                                      |
+| `HeatmapChart`     | Matrix density                   | color scale, cell tooltip                                                                                                      |
+| `ComboChart`       | Mixed marks on shared axes       | `Mark[]` (`MarkType`: line/area/bar)                                                                                           |
+| `Sparkline`        | Inline micro-trend (table cells) | minimal, no axes                                                                                                               |
+| `Brush`            | Range selector under a chart     | `onChange` window                                                                                                              |
 
 ## Shared cartesian options
 

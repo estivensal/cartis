@@ -23,9 +23,6 @@ const COLS: ReactColumnDef<Row>[] = [
   { accessorKey: "revenue", header: "Revenue", sortable: true, align: "right", aggregate: "sum" },
 ];
 
-const bodyText = () =>
-  screen.getAllByRole("row").map((r) => r.textContent).join(" | ");
-
 describe("DataGrid", () => {
   it("renders all rows", () => {
     render(<DataGrid data={DATA} columns={COLS} getRowId={(r) => r.id} />);
@@ -86,7 +83,10 @@ describe("DataGrid", () => {
   });
 
   it("live mode reflects a silent transaction without a full re-render", () => {
-    let tableRef: { applyTransaction: Function; getRowById: Function } | null = null;
+    let tableRef: {
+      applyTransaction: (...args: any[]) => any;
+      getRowById: (...args: any[]) => any;
+    } | null = null;
     render(
       <DataGrid
         data={DATA}
@@ -94,16 +94,15 @@ describe("DataGrid", () => {
         getRowId={(r) => r.id}
         live
         onTableReady={(t) => (tableRef = t as never)}
-      />,
+      />
     );
     expect(within(screen.getByText("Meridian").closest("tr")!).getByText("480")).toBeTruthy();
     // Stream a price tick (silent transaction) — wrap in act to flush the
     // per-row subscription update.
     act(() => {
-      (tableRef as unknown as { applyTransaction: (tx: unknown, o: unknown) => void })!.applyTransaction(
-        { update: [{ id: 1, revenue: 4800 }] },
-        { silent: true },
-      );
+      (tableRef as unknown as {
+        applyTransaction: (tx: unknown, o: unknown) => void;
+      })!.applyTransaction({ update: [{ id: 1, revenue: 4800 }] }, { silent: true });
     });
     expect(within(screen.getByText("Meridian").closest("tr")!).getByText("4800")).toBeTruthy();
   });

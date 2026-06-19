@@ -8,7 +8,7 @@ import { useEffect, useState, type RefObject } from "react";
  */
 export function useMeasuredWidth(
   ref: RefObject<Element | null>,
-  enabled: boolean,
+  enabled: boolean
 ): number | undefined {
   const [width, setWidth] = useState<number | undefined>(undefined);
 

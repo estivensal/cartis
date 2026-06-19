@@ -29,7 +29,7 @@ function defaultStorage(): Pick<Storage, "getItem" | "setItem"> | undefined {
  */
 export function useTablePersistence<T>(
   table: TableInstance<T>,
-  { key, storage = defaultStorage() }: PersistenceOptions,
+  { key, storage = defaultStorage() }: PersistenceOptions
 ): void {
   useEffect(() => {
     if (!storage) return;

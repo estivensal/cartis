@@ -12,9 +12,13 @@ import type { ResolvedColumn, TableInstance } from "@cartis/core";
  * ```
  */
 export function useColumnResize<T>(table: TableInstance<T>, defaultWidth = 150) {
-  const drag = useRef<{ id: string; startX: number; startW: number; min: number; max: number } | null>(
-    null,
-  );
+  const drag = useRef<{
+    id: string;
+    startX: number;
+    startW: number;
+    min: number;
+    max: number;
+  } | null>(null);
 
   useEffect(() => {
     const onMove = (e: PointerEvent) => {
@@ -60,7 +64,10 @@ export function useColumnResize<T>(table: TableInstance<T>, defaultWidth = 150) 
       tableEl.querySelectorAll(sel).forEach((cell) => {
         max = Math.max(max, (cell as HTMLElement).scrollWidth + 24); // content + padding
       });
-      table.setColumnWidth(col.id, Math.min(col.maxWidth ?? Number.POSITIVE_INFINITY, Math.ceil(max)));
+      table.setColumnWidth(
+        col.id,
+        Math.min(col.maxWidth ?? Number.POSITIVE_INFINITY, Math.ceil(max))
+      );
     },
   });
 }

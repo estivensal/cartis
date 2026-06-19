@@ -41,7 +41,7 @@ interface CartesianChartImplProps<T> extends CartesianChartProps<T> {
     ctx: CanvasRenderingContext2D,
     layout: ChartLayout<T>,
     colorOf: ColorResolver,
-    emphasis: Emphasis,
+    emphasis: Emphasis
   ) => void;
 }
 
@@ -80,7 +80,8 @@ export function CartesianChart<T>(props: CartesianChartImplProps<T>): ReactNode 
   const toggleHidden = (i: number) =>
     setHidden((prev) => {
       const next = new Set(prev);
-      next.has(i) ? next.delete(i) : next.add(i);
+      if (next.has(i)) next.delete(i);
+      else next.add(i);
       return next;
     });
 
@@ -103,8 +104,7 @@ export function CartesianChart<T>(props: CartesianChartImplProps<T>): ReactNode 
   const interactive = (tooltip || zoomable) && !!layout?.hasData;
 
   // 1 for the spotlit series (or when nothing is spotlit); dimmed otherwise.
-  const emphasis: Emphasis = (i) =>
-    spotlight == null || spotlight === i ? 1 : MUTED_OPACITY;
+  const emphasis: Emphasis = (i) => (spotlight == null || spotlight === i ? 1 : MUTED_OPACITY);
 
   const setHover = (i: number | null) => {
     setHovered((prev) => {
@@ -313,9 +313,7 @@ export function CartesianChart<T>(props: CartesianChartImplProps<T>): ReactNode 
 
   return (
     <div
-      className={
-        "ct-chart ct-chart--legend-" + legendPosition + (className ? " " + className : "")
-      }
+      className={"ct-chart ct-chart--legend-" + legendPosition + (className ? " " + className : "")}
     >
       {legendFirst && legend}
       {plot}
@@ -339,7 +337,7 @@ interface HoverState<T> {
 function buildHover<T>(
   props: CartesianChartImplProps<T>,
   layout: ChartLayout<T>,
-  index: number,
+  index: number
 ): HoverState<T> {
   const row = props.data[index] as T;
   const category = layout.xLabelAt(index);
@@ -456,7 +454,13 @@ function DataLabelLayer<T>({
 }) {
   const { width, height } = layout;
   return (
-    <svg className="ct-chart__overlay" width={width} height={height} viewBox={`0 0 ${width} ${height}`} aria-hidden="true">
+    <svg
+      className="ct-chart__overlay"
+      width={width}
+      height={height}
+      viewBox={`0 0 ${width} ${height}`}
+      aria-hidden="true"
+    >
       {layout.seriesLayout.flatMap((sl) => {
         if (sl.hidden) return [];
         const scale = sl.axis === "right" && layout.right ? layout.right.scale : layout.left.scale;
@@ -470,7 +474,7 @@ function DataLabelLayer<T>({
             >
               {format(b.top - b.base)}
             </text>
-          ),
+          )
         );
       })}
     </svg>
@@ -614,11 +618,7 @@ function SvgSurface<T>({
         </text>
       )}
       {layout.xAxisLabel && (
-        <text
-          className="ct-chart__axis-title"
-          x={plot.x + plot.width / 2}
-          y={height - 4}
-        >
+        <text className="ct-chart__axis-title" x={plot.x + plot.width / 2} y={height - 4}>
           {layout.xAxisLabel}
         </text>
       )}
@@ -716,11 +716,24 @@ function CanvasSurface<T>({
       return cs.getPropertyValue(name).trim() || (resolved[name] ?? c);
     };
     const colorOf: ColorResolver = (i, explicit) =>
-      explicit ? resolveVar(explicit) : resolved[seriesToken(i)] ?? (FALLBACK_SERIES[i % 5] as string);
+      explicit
+        ? resolveVar(explicit)
+        : (resolved[seriesToken(i)] ?? (FALLBACK_SERIES[i % 5] as string));
 
     drawCanvas(ctx, layout, colorOf, emphasis);
     // Redraw whenever the data, size, theme, palette, or spotlight changes.
-  }, [layout, drawCanvas, emphasis, spotlight, resolved, themeVersion, series, showGrid, showXAxis, showYAxis]);
+  }, [
+    layout,
+    drawCanvas,
+    emphasis,
+    spotlight,
+    resolved,
+    themeVersion,
+    series,
+    showGrid,
+    showXAxis,
+    showYAxis,
+  ]);
 
   return <canvas ref={ref} className="ct-chart__canvas" role="img" />;
 }
@@ -734,7 +747,7 @@ function crisp(v: number): number {
 function drawAxisTitles<T>(
   ctx: CanvasRenderingContext2D,
   layout: ChartLayout<T>,
-  color: string,
+  color: string
 ): void {
   const { width, height, plot } = layout;
   ctx.save();

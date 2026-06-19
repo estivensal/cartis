@@ -51,7 +51,7 @@ export function resolveColumns<T>(columns: ColumnDef<T>[]): ResolvedColumn<T>[] 
     for (const col of resolved) {
       if (!col.id) {
         throw new Error(
-          "[@cartis/core] A column is missing an `id`. Columns without `accessorKey` must declare an explicit `id`.",
+          "[@cartis/core] A column is missing an `id`. Columns without `accessorKey` must declare an explicit `id`."
         );
       }
       if (seen.has(col.id)) {
@@ -65,7 +65,7 @@ export function resolveColumns<T>(columns: ColumnDef<T>[]): ResolvedColumn<T>[] 
 
 export function findColumn<T>(
   columns: readonly ResolvedColumn<T>[],
-  id: string,
+  id: string
 ): ResolvedColumn<T> | undefined {
   return columns.find((c) => c.id === id);
 }

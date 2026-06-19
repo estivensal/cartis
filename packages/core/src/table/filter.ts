@@ -18,7 +18,7 @@ export function matchesColumnFilter<T>(
   col: ResolvedColumn<T>,
   filterValue: unknown,
   cellValue: unknown,
-  row: T,
+  row: T
 ): boolean {
   if (filterValue == null || filterValue === "") return true;
 
@@ -69,7 +69,7 @@ export function matchesColumnFilter<T>(
 export function applyColumnFilters<T>(
   rows: readonly T[],
   columns: readonly ResolvedColumn<T>[],
-  filters: readonly ColumnFilter[],
+  filters: readonly ColumnFilter[]
 ): T[] {
   const active = filters.filter((f) => f.value != null && f.value !== "");
   if (active.length === 0) return rows as T[];
@@ -81,7 +81,7 @@ export function applyColumnFilters<T>(
   if (pairs.length === 0) return rows as T[];
 
   return rows.filter((row) =>
-    pairs.every(({ f, col }) => matchesColumnFilter(col, f.value, col.getValue(row), row)),
+    pairs.every(({ f, col }) => matchesColumnFilter(col, f.value, col.getValue(row), row))
   );
 }
 
@@ -92,7 +92,7 @@ export function applyColumnFilters<T>(
 export function distinctValues<T>(
   rows: readonly T[],
   col: ResolvedColumn<T>,
-  limit = 1000,
+  limit = 1000
 ): unknown[] {
   const seen = new Set<unknown>();
   for (const row of rows) {

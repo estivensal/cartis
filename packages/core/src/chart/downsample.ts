@@ -27,7 +27,7 @@ export function lttb<P extends XY>(points: readonly P[], threshold: number): P[]
     // Average point of the NEXT bucket (the triangle's far vertex).
     let avgX = 0;
     let avgY = 0;
-    let start = Math.floor((i + 1) * bucketSize) + 1;
+    const start = Math.floor((i + 1) * bucketSize) + 1;
     let end = Math.floor((i + 2) * bucketSize) + 1;
     end = end < n ? end : n;
     const span = end - start || 1;

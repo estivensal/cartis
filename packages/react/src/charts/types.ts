@@ -114,10 +114,24 @@ export interface CartesianChartProps<T> {
  * are by row index (works for band and continuous axes alike).
  */
 export type Annotation =
-  | { kind: "yLine"; value: number; axis?: YAxisSide; label?: string; color?: string; dashed?: boolean }
+  | {
+      kind: "yLine";
+      value: number;
+      axis?: YAxisSide;
+      label?: string;
+      color?: string;
+      dashed?: boolean;
+    }
   | { kind: "yBand"; from: number; to: number; axis?: YAxisSide; label?: string; color?: string }
   | { kind: "xLine"; index: number; label?: string; color?: string; dashed?: boolean }
-  | { kind: "point"; index: number; value: number; axis?: YAxisSide; label?: string; color?: string };
+  | {
+      kind: "point";
+      index: number;
+      value: number;
+      axis?: YAxisSide;
+      label?: string;
+      color?: string;
+    };
 
 /** One row of the hover tooltip: a series' label, color, and value at the point. */
 export interface HoverDatum {

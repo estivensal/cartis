@@ -33,7 +33,10 @@ function findCanvas(container: Element): HTMLCanvasElement | null {
 }
 
 /** Clone the chart SVG with resolved theme tokens + a solid background. */
-function serializeSvg(svg: SVGSVGElement, background?: string): { xml: string; width: number; height: number } {
+function serializeSvg(
+  svg: SVGSVGElement,
+  background?: string
+): { xml: string; width: number; height: number } {
   const cs = getComputedStyle(svg);
   const width = svg.viewBox.baseVal?.width || svg.clientWidth || 640;
   const height = svg.viewBox.baseVal?.height || svg.clientHeight || 280;
@@ -78,7 +81,7 @@ export function exportChartSVG(container: Element, filename = "chart.svg"): void
 export async function exportChartPNG(
   container: Element,
   filename = "chart.png",
-  options: { scale?: number; background?: string } = {},
+  options: { scale?: number; background?: string } = {}
 ): Promise<void> {
   const scale = options.scale ?? 2;
 

@@ -4,7 +4,10 @@
 
 const cache = new Map<string, Intl.NumberFormat>();
 
-function getFormatter(locale: string | undefined, opts: Intl.NumberFormatOptions): Intl.NumberFormat {
+function getFormatter(
+  locale: string | undefined,
+  opts: Intl.NumberFormatOptions
+): Intl.NumberFormat {
   const key = (locale ?? "") + "|" + JSON.stringify(opts);
   let fmt = cache.get(key);
   if (!fmt) {

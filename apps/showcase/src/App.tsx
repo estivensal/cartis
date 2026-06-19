@@ -36,8 +36,8 @@ export function App() {
               <span className="app__badge">v1.0.0</span>
             </div>
             <p className="app__tagline">
-              Headless-first tables, grids, and charts for React. Framework-agnostic
-              core, typed column defs, zero runtime dependencies.
+              Headless-first tables, grids, and charts for React. Framework-agnostic core, typed
+              column defs, zero runtime dependencies.
             </p>
           </div>
           <div className="app__header-right">
@@ -120,8 +120,8 @@ function HeadlessTab() {
       <div>
         <div className="demo-label">useTable hook</div>
         <p className="demo-desc">
-          Headless by design. The framework-agnostic core handles sorting,
-          filtering, pagination, and selection — you own every pixel of markup.
+          Headless by design. The framework-agnostic core handles sorting, filtering, pagination,
+          and selection — you own every pixel of markup.
         </p>
         <div className="codeblock">
           <div className="codeblock__bar">useTable.ts</div>
@@ -131,8 +131,7 @@ function HeadlessTab() {
       <div>
         <div className="demo-label">live demo</div>
         <p className="demo-desc">
-          Same hook, same data — fully custom markup. No shared CSS with the
-          DataGrid tab.
+          Same hook, same data — fully custom markup. No shared CSS with the DataGrid tab.
         </p>
         <RawTable />
       </div>

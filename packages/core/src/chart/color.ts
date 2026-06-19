@@ -16,7 +16,10 @@ function parseHex(hex: string): RGB {
 }
 
 function toHex({ r, g, b }: RGB): string {
-  const c = (v: number) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, "0");
+  const c = (v: number) =>
+    Math.round(Math.min(255, Math.max(0, v)))
+      .toString(16)
+      .padStart(2, "0");
   return `#${c(r)}${c(g)}${c(b)}`;
 }
 
@@ -48,7 +51,7 @@ export function sampleStops(stops: readonly string[], t: number): string {
  */
 export function sequentialScale(
   stops: readonly string[],
-  domain: readonly [number, number],
+  domain: readonly [number, number]
 ): (value: number) => string {
   const [min, max] = domain;
   const span = max - min || 1;
@@ -65,7 +68,7 @@ export function divergingScale(
   mid: string,
   pos: string,
   domain: readonly [number, number],
-  center = 0,
+  center = 0
 ): (value: number) => string {
   const extent = Math.max(Math.abs(domain[0] - center), Math.abs(domain[1] - center)) || 1;
   return (value) => {

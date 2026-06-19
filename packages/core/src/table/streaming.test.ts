@@ -38,7 +38,12 @@ describe("transactional updates", () => {
     const t = createTable<Quote>({ data: seed(), columns: COLS });
     t.applyTransaction({ add: [{ id: 4, symbol: "DDD", price: 400 }] });
     t.applyTransaction({ remove: [1] });
-    expect(t.getRowModel().map((r) => r.id).sort()).toEqual([2, 3, 4]);
+    expect(
+      t
+        .getRowModel()
+        .map((r) => r.id)
+        .sort()
+    ).toEqual([2, 3, 4]);
   });
 
   it("a non-silent update triggers the global listener (re-render + re-sort)", () => {

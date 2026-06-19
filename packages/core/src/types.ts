@@ -16,12 +16,7 @@ export type NullsOrder = "first" | "last";
  * How a column's values are compared. `"auto"` sniffs the first non-null value.
  * A function is a full custom comparator over the rows (sign flipped for `desc`).
  */
-export type SortType =
-  | "auto"
-  | "number"
-  | "string"
-  | "boolean"
-  | "date";
+export type SortType = "auto" | "number" | "string" | "boolean" | "date";
 
 export interface SortState {
   id: string;
@@ -111,10 +106,7 @@ export interface DisplayColumn<T> extends ColumnDefBase<T> {
   accessorFn?: never;
 }
 
-export type ColumnDef<T> =
-  | AccessorKeyColumn<T>
-  | AccessorFnColumn<T>
-  | DisplayColumn<T>;
+export type ColumnDef<T> = AccessorKeyColumn<T> | AccessorFnColumn<T> | DisplayColumn<T>;
 
 /** A column after normalization: every column has a stable id and value accessor. */
 export interface ResolvedColumn<T> {

@@ -11,7 +11,14 @@ const MAX_REVENUE = Math.max(...COMPANIES.map((c) => c.revenue));
 const growthColor = divergingScale("#ef4444", "#9ca3af", "#22c55e", [-50, 90], 0);
 
 export const COMPANY_COLUMNS: ReactColumnDef<Company>[] = [
-  { accessorKey: "name", header: "Company", sortable: true, filter: "text", pin: "left", width: 170 },
+  {
+    accessorKey: "name",
+    header: "Company",
+    sortable: true,
+    filter: "text",
+    pin: "left",
+    width: 170,
+  },
   {
     accessorKey: "ticker",
     header: "Ticker",

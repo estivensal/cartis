@@ -86,8 +86,8 @@ export function VirtualTab() {
           ↓ export CSV
         </button>
         <span className="charts__hint">
-          {rows.length.toLocaleString()} rows · rendering {v.items.length} · shift-click a
-          header for multi-sort
+          {rows.length.toLocaleString()} rows · rendering {v.items.length} · shift-click a header
+          for multi-sort
         </span>
       </div>
 
@@ -132,8 +132,8 @@ export function VirtualTab() {
       </div>
       <p className="demo-desc" style={{ marginTop: "0.75rem" }}>
         Single source: <code>useTable</code> sorts/filters the full 50k-row model;{" "}
-        <code>useVirtualRows</code> windows it to the viewport. <code>sort</code> shown
-        reflects the primary key: {sort ? `${sort.id} ${sort.dir}` : "none"}.
+        <code>useVirtualRows</code> windows it to the viewport. <code>sort</code> shown reflects the
+        primary key: {sort ? `${sort.id} ${sort.dir}` : "none"}.
       </p>
     </div>
   );

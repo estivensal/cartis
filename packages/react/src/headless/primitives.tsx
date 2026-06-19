@@ -76,11 +76,7 @@ export interface TDProps extends Omit<TdHTMLAttributes<HTMLTableCellElement>, "a
 export function TD({ align, numeric, children, ...props }: TDProps) {
   const resolved: Align = align ?? (numeric ? "right" : "left");
   return (
-    <td
-      {...props}
-      data-align={resolved}
-      data-numeric={numeric ? "" : undefined}
-    >
+    <td {...props} data-align={resolved} data-numeric={numeric ? "" : undefined}>
       {children}
     </td>
   );

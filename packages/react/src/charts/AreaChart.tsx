@@ -20,7 +20,7 @@ function topPoints(sl: SeriesLayout, xAt: (i: number) => number, yAt: ScaleFn): 
   return linePoints(
     sl.bands.map((b) => b.top),
     (i) => xAt(i),
-    (v) => yAt(v),
+    (v) => yAt(v)
   );
 }
 
@@ -50,11 +50,15 @@ export function AreaChart<T>(props: AreaChartProps<T>): ReactNode {
           if (sl.hidden) return;
           const s = props.series[sl.index]!;
           const yAt = layout.scaleFor(sl.axis);
-                    const top = topPoints(sl, (i) => layout.xAt(i), yAt);
+          const top = topPoints(sl, (i) => layout.xAt(i), yAt);
           const color = colorOf(sl.index, s.color);
           const op = emphasis(sl.index);
           const fill = stacked
-            ? areaBandPath(top, basePoints(sl, (i) => layout.xAt(i), yAt), curve)
+            ? areaBandPath(
+                top,
+                basePoints(sl, (i) => layout.xAt(i), yAt),
+                curve
+              )
             : areaPath(top, layout.baselineY, curve);
           return (
             <Fragment key={s.label}>
@@ -85,7 +89,7 @@ export function AreaChart<T>(props: AreaChartProps<T>): ReactNode {
           if (sl.hidden) return;
           const s = props.series[sl.index]!;
           const yAt = layout.scaleFor(sl.axis);
-                    const top = topPoints(sl, (i) => layout.xAt(i), yAt);
+          const top = topPoints(sl, (i) => layout.xAt(i), yAt);
           const color = colorOf(sl.index, s.color);
           const op = emphasis(sl.index);
           if (stacked) {
@@ -95,7 +99,7 @@ export function AreaChart<T>(props: AreaChartProps<T>): ReactNode {
               basePoints(sl, (i) => layout.xAt(i), yAt),
               curve,
               color,
-              fillOpacity * 2.2 * op,
+              fillOpacity * 2.2 * op
             );
           } else {
             fillArea(ctx, top, layout.baselineY, curve, color, fillOpacity * op);

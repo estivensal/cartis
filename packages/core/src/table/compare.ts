@@ -9,7 +9,7 @@ export function isNil(v: unknown): boolean {
 export function resolveSortType<T>(
   rows: readonly T[],
   getValue: (row: T) => unknown,
-  declared: SortType,
+  declared: SortType
 ): Exclude<SortType, "auto"> {
   if (declared !== "auto") return declared;
   for (const row of rows) {
@@ -50,7 +50,7 @@ export function makeFieldComparator<T>(
   getValue: (row: T) => unknown,
   dir: SortDir,
   type: Exclude<SortType, "auto">,
-  nulls: NullsOrder,
+  nulls: NullsOrder
 ): (a: T, b: T) => number {
   const d = dir === "asc" ? 1 : -1;
   const nilFirst = nulls === "first" ? -1 : 1;
@@ -81,7 +81,7 @@ export function makeComparator<T>(
   dir: SortDir,
   type: Exclude<SortType, "auto">,
   nulls: NullsOrder,
-  getRowId: (row: T) => RowId,
+  getRowId: (row: T) => RowId
 ): (a: T, b: T) => number {
   const field = makeFieldComparator(getValue, dir, type, nulls);
   return (ra, rb) => {

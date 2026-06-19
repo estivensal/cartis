@@ -22,7 +22,7 @@ export function buildTreeModel<T>(
   getSubRows: (row: T) => T[] | undefined,
   getRowId: (row: T) => RowId,
   expanded: Record<string, boolean>,
-  expandedDefault = false,
+  expandedDefault = false
 ): TreeRow<T>[] {
   const out: TreeRow<T>[] = [];
   const walk = (list: readonly T[], depth: number) => {

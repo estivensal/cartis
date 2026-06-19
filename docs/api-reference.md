@@ -1,7 +1,7 @@
 # API reference
 
 Exhaustive export list per package and subpath, as of `v0.1.0`. Types are marked
-*(type)*; everything else is a runtime value (function/component/hook).
+_(type)_; everything else is a runtime value (function/component/hook).
 
 ---
 
@@ -12,22 +12,22 @@ The framework-agnostic engine. Zero dependencies, no React, no DOM.
 ### Store
 
 - `createTable(options)` → `TableInstance<T>` — the table store.
-- `TableInstance<T>` *(type)* — full instance API: state (`getState`/`setState`/
+- `TableInstance<T>` _(type)_ — full instance API: state (`getState`/`setState`/
   `subscribe`/`setOptions`/`getRowId`), HFT (`getRowById`/`applyTransaction`/
   `enqueue`/`flush`/`subscribeRow`), derived models (`getRowModel`/`getPageRows`/
   `getGridRows`/`getVisibleColumns`/`getColumns`/`getFooterAggregates`/
   `getFacetValues`/`getPageCount`/`getTotalRows`), and actions for sort, filter,
   paging, selection, column state, and grouping. See [headless](headless.md).
-- `Listener`, `RowTransaction<T>`, `TransactionOptions` *(types)*.
+- `Listener`, `RowTransaction<T>`, `TransactionOptions` _(types)_.
 
 ### Columns
 
 - `resolveColumn`, `resolveColumns`, `findColumn` — normalize column defs.
-- `ColumnDef<T>` *(type)* — discriminated union: `AccessorKeyColumn` |
+- `ColumnDef<T>` _(type)_ — discriminated union: `AccessorKeyColumn` |
   `AccessorFnColumn` | `DisplayColumn`. Common fields: `header`, `sortable`,
   `align`, `sortType`, `nulls`, `enableSearch`, `width`/`minWidth`/`maxWidth`,
   `pin`, `filter`, `aggregate`, `editable`, `hidden`, `meta`.
-- `ResolvedColumn<T>` *(type)* — a column after normalization (stable `id` +
+- `ResolvedColumn<T>` _(type)_ — a column after normalization (stable `id` +
   `getValue`).
 
 ### Selectors (pure functions over rows)

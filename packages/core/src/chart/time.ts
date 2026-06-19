@@ -89,12 +89,24 @@ function floorTo(date: Date, unit: Unit, step: number): Date {
 function advance(date: Date, unit: Unit, step: number): Date {
   const d = new Date(date.getTime());
   switch (unit) {
-    case "second": d.setSeconds(d.getSeconds() + step); break;
-    case "minute": d.setMinutes(d.getMinutes() + step); break;
-    case "hour": d.setHours(d.getHours() + step); break;
-    case "day": d.setDate(d.getDate() + step); break;
-    case "month": d.setMonth(d.getMonth() + step); break;
-    case "year": d.setFullYear(d.getFullYear() + step); break;
+    case "second":
+      d.setSeconds(d.getSeconds() + step);
+      break;
+    case "minute":
+      d.setMinutes(d.getMinutes() + step);
+      break;
+    case "hour":
+      d.setHours(d.getHours() + step);
+      break;
+    case "day":
+      d.setDate(d.getDate() + step);
+      break;
+    case "month":
+      d.setMonth(d.getMonth() + step);
+      break;
+    case "year":
+      d.setFullYear(d.getFullYear() + step);
+      break;
   }
   return d;
 }
@@ -102,12 +114,22 @@ function advance(date: Date, unit: Unit, step: number): Date {
 function formatterFor(unit: Unit, locale?: string): (ms: number) => string {
   let opts: Intl.DateTimeFormatOptions;
   switch (unit) {
-    case "second": opts = { hour: "2-digit", minute: "2-digit", second: "2-digit" }; break;
+    case "second":
+      opts = { hour: "2-digit", minute: "2-digit", second: "2-digit" };
+      break;
     case "minute":
-    case "hour": opts = { hour: "2-digit", minute: "2-digit" }; break;
-    case "day": opts = { month: "short", day: "numeric" }; break;
-    case "month": opts = { month: "short", year: "numeric" }; break;
-    case "year": opts = { year: "numeric" }; break;
+    case "hour":
+      opts = { hour: "2-digit", minute: "2-digit" };
+      break;
+    case "day":
+      opts = { month: "short", day: "numeric" };
+      break;
+    case "month":
+      opts = { month: "short", year: "numeric" };
+      break;
+    case "year":
+      opts = { year: "numeric" };
+      break;
   }
   const f = fmt(opts, locale);
   return (ms) => f.format(new Date(ms));

@@ -20,7 +20,13 @@ const BY_REVENUE = [...COMPANIES].sort((a, b) => b.revenue - a.revenue);
 // ── Continuous TIME series (daily price) for time-axis / zoom / candlestick ──
 const DAY = 86_400_000;
 const T0 = Date.UTC(2024, 0, 1);
-interface Bar { t: Date; o: number; h: number; l: number; c: number }
+interface Bar {
+  t: Date;
+  o: number;
+  h: number;
+  l: number;
+  c: number;
+}
 const OHLC: Bar[] = (() => {
   const out: Bar[] = [];
   let prev = 100;
@@ -39,7 +45,10 @@ const OHLC: Bar[] = (() => {
 const fmtUsd = (v: number) => formatCurrency(v);
 
 // A synthetic 24-month revenue trajectory per top company (deterministic).
-const MONTHS = Array.from({ length: 24 }, (_, i) => `2024-${String((i % 12) + 1).padStart(2, "0")}`);
+const MONTHS = Array.from(
+  { length: 24 },
+  (_, i) => `2024-${String((i % 12) + 1).padStart(2, "0")}`
+);
 function trajectory(base: number, growthPct: number): number[] {
   const monthly = growthPct / 100 / 12;
   return MONTHS.map((_, i) => Math.max(50, Math.round(base * (1 + monthly) ** (i - 23))));
@@ -52,12 +61,14 @@ const TREND = MONTHS.map((month, i) => {
 });
 type TrendRow = (typeof TREND)[number];
 
-const trendSeries = TOP3.map((c) => ({ label: c.ticker, value: (r: TrendRow) => r[c.ticker] as number }));
+const trendSeries = TOP3.map((c) => ({
+  label: c.ticker,
+  value: (r: TrendRow) => r[c.ticker] as number,
+}));
 const usdCompact = (v: number) => formatCurrency(v * 1_000_000, { compact: true });
 const shortMonth = (m: string) => m.slice(2); // "2024-03" → "24-03"
 
 const BY_REV5 = BY_REVENUE.slice(0, 5);
-const SECTORS = [...new Set(COMPANIES.map((c) => c.sector))];
 const HEAT = COMPANIES.slice(0, 12).flatMap((c) => [
   { x: "Rev", y: c.ticker, v: c.revenue },
   { x: "Margin", y: c.ticker, v: c.margin * 50 },
@@ -72,13 +83,16 @@ export function ChartsTab() {
   const [hover, setHover] = useState<number | null>(null);
   // Streaming: a rolling window of points appended on an interval.
   const [stream, setStream] = useState<{ t: number; v: number }[]>(() =>
-    Array.from({ length: 40 }, (_, i) => ({ t: i, v: 100 })),
+    Array.from({ length: 40 }, (_, i) => ({ t: i, v: 100 }))
   );
   const last = useRef(100);
   useEffect(() => {
     const iv = setInterval(() => {
       last.current = Math.max(20, last.current + (Math.random() - 0.5) * 8);
-      setStream((prev) => [...prev.slice(-39), { t: (prev[prev.length - 1]?.t ?? 0) + 1, v: Math.round(last.current * 10) / 10 }]);
+      setStream((prev) => [
+        ...prev.slice(-39),
+        { t: (prev[prev.length - 1]?.t ?? 0) + 1, v: Math.round(last.current * 10) / 10 },
+      ]);
     }, 400);
     return () => clearInterval(iv);
   }, []);
@@ -97,12 +111,15 @@ export function ChartsTab() {
           </button>
         ))}
         <span className="charts__hint">
-          click legend items to toggle series · same <code>@cartis/core/chart</code> math, both renderers
+          click legend items to toggle series · same <code>@cartis/core/chart</code> math, both
+          renderers
         </span>
       </div>
 
       <div className="panel">
-        <div className="panel__title">Combo · grouped bars + line on a right axis (one component)</div>
+        <div className="panel__title">
+          Combo · grouped bars + line on a right axis (one component)
+        </div>
         <ComboChart<Company>
           data={BY_REVENUE.slice(0, 8)}
           x={(c) => c.ticker}
@@ -114,7 +131,13 @@ export function ChartsTab() {
           yAxisLabelRight="Margin (%)"
           marks={[
             { type: "bar", label: "Revenue", value: (c) => c.revenue },
-            { type: "line", label: "Margin", value: (c) => c.margin, axis: "right", color: "var(--ct-chart-3)" },
+            {
+              type: "line",
+              label: "Margin",
+              value: (c) => c.margin,
+              axis: "right",
+              color: "var(--ct-chart-3)",
+            },
           ]}
         />
       </div>
@@ -147,7 +170,9 @@ export function ChartsTab() {
       </div>
 
       <div className="panel">
-        <div className="panel__title">Brush overview · drag the window to zoom the line above it</div>
+        <div className="panel__title">
+          Brush overview · drag the window to zoom the line above it
+        </div>
         <LineChart<TrendRow>
           data={TREND.slice(win[0], win[1] + 1)}
           x={(r) => r.month as string}
@@ -168,7 +193,9 @@ export function ChartsTab() {
       </div>
 
       <div className="panel">
-        <div className="panel__title">Synced crosshair · hover either chart (controlled hoveredIndex)</div>
+        <div className="panel__title">
+          Synced crosshair · hover either chart (controlled hoveredIndex)
+        </div>
         <LineChart<TrendRow>
           data={TREND}
           x={(r) => r.month as string}
@@ -194,7 +221,9 @@ export function ChartsTab() {
       </div>
 
       <div className="panel">
-        <div className="panel__title">Streaming · rolling 40-point window, appended every 400ms</div>
+        <div className="panel__title">
+          Streaming · rolling 40-point window, appended every 400ms
+        </div>
         <AreaChart
           data={stream}
           x={(d) => String(d.t)}
@@ -264,7 +293,13 @@ export function ChartsTab() {
           {TOP3.map((c) => (
             <div key={c.ticker} className="sparks__row">
               <span className="sparks__label">{c.ticker}</span>
-              <Sparkline data={trajectory(c.revenue, c.growth)} area showLast width={140} height={28} />
+              <Sparkline
+                data={trajectory(c.revenue, c.growth)}
+                area
+                showLast
+                width={140}
+                height={28}
+              />
               <span className="sparks__val">{usdCompact(c.revenue)}</span>
             </div>
           ))}
@@ -304,7 +339,9 @@ export function ChartsTab() {
       </div>
 
       <div className="panel">
-        <div className="panel__title">Bar · dual y-axis (revenue left, margin right) + custom tooltip</div>
+        <div className="panel__title">
+          Bar · dual y-axis (revenue left, margin right) + custom tooltip
+        </div>
         <BarChart<Company>
           data={BY_REVENUE.slice(0, 8)}
           x={(c) => c.ticker}

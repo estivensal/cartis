@@ -6,7 +6,9 @@ type TypedColumnDef<T, V> = Omit<
   "accessorKey" | "accessorFn" | "cell" | "cellStyle" | "cellClassName"
 > & {
   cell?: (ctx: TypedCellContext<T, V>) => ReturnType<NonNullable<ReactColumnDef<T>["cell"]>>;
-  cellStyle?: (ctx: TypedCellContext<T, V>) => ReturnType<NonNullable<ReactColumnDef<T>["cellStyle"]>>;
+  cellStyle?: (
+    ctx: TypedCellContext<T, V>
+  ) => ReturnType<NonNullable<ReactColumnDef<T>["cellStyle"]>>;
   cellClassName?: (ctx: TypedCellContext<T, V>) => string | undefined;
 };
 
@@ -18,13 +20,13 @@ export interface ColumnHelper<T> {
   /** Column backed by a row key — value typed as `T[K]`. */
   accessor<K extends keyof T & (string | number)>(
     key: K,
-    def: TypedColumnDef<T, T[K]>,
+    def: TypedColumnDef<T, T[K]>
   ): ReactColumnDef<T>;
   /** Computed column from an accessor fn — value typed as `V`. Requires an `id`. */
   accessor<V>(fn: (row: T) => V, def: TypedColumnDef<T, V> & { id: string }): ReactColumnDef<T>;
   /** Display-only column (no value) — actions, checkboxes, custom content. */
   display(
-    def: Omit<ReactColumnDef<T>, "accessorKey" | "accessorFn"> & { id: string },
+    def: Omit<ReactColumnDef<T>, "accessorKey" | "accessorFn"> & { id: string }
   ): ReactColumnDef<T>;
 }
 

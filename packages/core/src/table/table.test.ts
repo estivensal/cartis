@@ -33,7 +33,12 @@ describe("filtering", () => {
   it("matches case-insensitively across searchable columns", () => {
     const t = make();
     t.setQuery("tech");
-    expect(t.getFilteredRows().map((r) => r.id).sort()).toEqual([1, 4]);
+    expect(
+      t
+        .getFilteredRows()
+        .map((r) => r.id)
+        .sort()
+    ).toEqual([1, 4]);
   });
 
   it("resets to page 0 on query change", () => {
@@ -81,9 +86,19 @@ describe("sorting", () => {
   it("places nulls last regardless of direction", () => {
     const t = make();
     t.setSortState({ id: "growth", dir: "asc" });
-    expect(t.getRowModel().map((r) => r.growth).at(-1)).toBeNull();
+    expect(
+      t
+        .getRowModel()
+        .map((r) => r.growth)
+        .at(-1)
+    ).toBeNull();
     t.setSortState({ id: "growth", dir: "desc" });
-    expect(t.getRowModel().map((r) => r.growth).at(-1)).toBeNull();
+    expect(
+      t
+        .getRowModel()
+        .map((r) => r.growth)
+        .at(-1)
+    ).toBeNull();
   });
 
   it("is deterministic for equal keys via id tiebreak", () => {
@@ -99,7 +114,12 @@ describe("sorting", () => {
 
   it("supports a custom comparator function", () => {
     const cols: ColumnDef<Row>[] = [
-      { accessorKey: "name", header: "Name", sortable: true, sortType: (a, b) => a.revenue - b.revenue },
+      {
+        accessorKey: "name",
+        header: "Name",
+        sortable: true,
+        sortType: (a, b) => a.revenue - b.revenue,
+      },
     ];
     const t = createTable<Row>({ data: DATA, columns: cols });
     t.setSortState({ id: "name", dir: "asc" });
@@ -164,7 +184,13 @@ describe("multi-sort", () => {
   it("custom comparator participates as a secondary key", () => {
     const cols: ColumnDef<Row>[] = [
       ...COLS,
-      { id: "byName", header: "ByName", sortable: true, accessorFn: (r) => r.name, sortType: (a, b) => a.name.localeCompare(b.name) },
+      {
+        id: "byName",
+        header: "ByName",
+        sortable: true,
+        accessorFn: (r) => r.name,
+        sortType: (a, b) => a.name.localeCompare(b.name),
+      },
     ];
     const t = createTable<Row>({ data: T, columns: cols });
     t.setSortBy([
@@ -172,7 +198,10 @@ describe("multi-sort", () => {
       { id: "byName", dir: "asc" },
     ]);
     // Within Tech, alphabetical: Citadel, Flux, Meridian.
-    const tech = t.getRowModel().filter((r) => r.sector === "Tech").map((r) => r.name);
+    const tech = t
+      .getRowModel()
+      .filter((r) => r.sector === "Tech")
+      .map((r) => r.name);
     expect(tech).toEqual(["Citadel", "Flux", "Meridian"]);
   });
 });

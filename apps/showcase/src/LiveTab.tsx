@@ -19,8 +19,26 @@ interface Quote {
 }
 
 const SYMBOLS = [
-  "AAPL", "MSFT", "NVDA", "AMZN", "GOOGL", "META", "TSLA", "JPM", "V", "XOM",
-  "UNH", "LLY", "WMT", "PG", "HD", "MA", "AVGO", "COST", "KO", "PEP",
+  "AAPL",
+  "MSFT",
+  "NVDA",
+  "AMZN",
+  "GOOGL",
+  "META",
+  "TSLA",
+  "JPM",
+  "V",
+  "XOM",
+  "UNH",
+  "LLY",
+  "WMT",
+  "PG",
+  "HD",
+  "MA",
+  "AVGO",
+  "COST",
+  "KO",
+  "PEP",
 ];
 
 function seed(): Quote[] {
@@ -40,14 +58,24 @@ const COLUMNS: ReactColumnDef<Quote>[] = [
     aggregate: "avg",
     cell: ({ value }) => formatCurrency(value), // value: number (inferred)
   }),
-  col.accessor("bid", { header: "Bid", align: "right", cell: ({ value }) => formatCurrency(value) }),
-  col.accessor("ask", { header: "Ask", align: "right", cell: ({ value }) => formatCurrency(value) }),
+  col.accessor("bid", {
+    header: "Bid",
+    align: "right",
+    cell: ({ value }) => formatCurrency(value),
+  }),
+  col.accessor("ask", {
+    header: "Ask",
+    align: "right",
+    cell: ({ value }) => formatCurrency(value),
+  }),
   col.accessor("changePct", {
     header: "Chg %",
     sortable: true,
     align: "right",
     cell: ({ value }) => formatPercent(value, { scaled: true, signed: true }),
-    cellStyle: ({ value }) => ({ color: value >= 0 ? "var(--ct-chart-2)" : "var(--ct-destructive)" }),
+    cellStyle: ({ value }) => ({
+      color: value >= 0 ? "var(--ct-chart-2)" : "var(--ct-destructive)",
+    }),
   }),
   col.accessor("volume", {
     header: "Volume",
@@ -83,7 +111,7 @@ export function LiveTab() {
           last: Math.round(last * 100) / 100,
           bid: Math.round((last - 0.05) * 100) / 100,
           ask: Math.round((last + 0.05) * 100) / 100,
-          changePct: Math.round(((last / (50 + ((i * 37) % 400)) - 1) * 100) * 100) / 100,
+          changePct: Math.round((last / (50 + ((i * 37) % 400)) - 1) * 100 * 100) / 100,
           volume: (table.getRowById(i + 1)?.volume ?? 0) + Math.floor(Math.random() * 5000),
         });
       }
@@ -95,9 +123,9 @@ export function LiveTab() {
   return (
     <div>
       <p className="demo-desc">
-        20 symbols streaming ~every 80ms via <code>table.enqueue()</code> — silent,
-        rAF-coalesced transactions. <code>live</code> re-renders only the changed rows;{" "}
-        <code>flashOnChange</code> ticks them green/red. No full-grid re-render, no re-sort.
+        20 symbols streaming ~every 80ms via <code>table.enqueue()</code> — silent, rAF-coalesced
+        transactions. <code>live</code> re-renders only the changed rows; <code>flashOnChange</code>{" "}
+        ticks them green/red. No full-grid re-render, no re-sort.
       </p>
       <DataGrid<Quote>
         data={data}

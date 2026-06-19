@@ -4,7 +4,12 @@ import { applyColumnFilters, distinctValues } from "./filter";
 import { aggregate } from "./aggregate";
 import { buildGroupModel } from "./group";
 import { resolveColumns } from "./column";
-import { serializeTableState, applyTableState, encodeTableState, decodeTableState } from "./persist";
+import {
+  serializeTableState,
+  applyTableState,
+  encodeTableState,
+  decodeTableState,
+} from "./persist";
 import type { ColumnDef } from "../types";
 
 interface Row {
@@ -39,9 +44,15 @@ describe("column filters", () => {
   });
 
   it("number range filter (inclusive, open-ended sides)", () => {
-    expect(applyColumnFilters(DATA, resolved, [{ id: "revenue", value: [2000, null] }]).length).toBe(2);
-    expect(applyColumnFilters(DATA, resolved, [{ id: "revenue", value: [null, 1500] }]).length).toBe(2);
-    expect(applyColumnFilters(DATA, resolved, [{ id: "revenue", value: [1000, 3000] }]).length).toBe(3);
+    expect(
+      applyColumnFilters(DATA, resolved, [{ id: "revenue", value: [2000, null] }]).length
+    ).toBe(2);
+    expect(
+      applyColumnFilters(DATA, resolved, [{ id: "revenue", value: [null, 1500] }]).length
+    ).toBe(2);
+    expect(
+      applyColumnFilters(DATA, resolved, [{ id: "revenue", value: [1000, 3000] }]).length
+    ).toBe(3);
   });
 
   it("select filter keeps rows whose value is in the set", () => {
@@ -50,7 +61,9 @@ describe("column filters", () => {
   });
 
   it("boolean filter matches truthiness", () => {
-    expect(applyColumnFilters(DATA, resolved, [{ id: "active", value: false }]).map((r) => r.id)).toEqual([3, 5]);
+    expect(
+      applyColumnFilters(DATA, resolved, [{ id: "active", value: false }]).map((r) => r.id)
+    ).toEqual([3, 5]);
   });
 
   it("multiple filters AND together", () => {
@@ -65,8 +78,9 @@ describe("column filters", () => {
     const cols = resolveColumns<Row>([
       { accessorKey: "revenue", header: "Rev", filter: (v) => (v as number) % 2 === 0 },
     ]);
-    expect(applyColumnFilters(DATA, cols, [{ id: "revenue", value: true }]).map((r) => r.revenue))
-      .toEqual([4821, 2340, 1890, 890, 1230].filter((n) => n % 2 === 0));
+    expect(
+      applyColumnFilters(DATA, cols, [{ id: "revenue", value: true }]).map((r) => r.revenue)
+    ).toEqual([4821, 2340, 1890, 890, 1230].filter((n) => n % 2 === 0));
   });
 
   it("distinctValues facets a column, sorted and deduped", () => {
@@ -95,7 +109,11 @@ describe("grouping", () => {
   it("groups by a column into headers + leaves with aggregates", () => {
     const model = buildGroupModel(DATA, resolved, ["sector"], {});
     const groups = model.filter((r) => r.kind === "group");
-    expect(groups.map((g) => (g as { value: unknown }).value)).toEqual(["Tech", "Finance", "Health"]);
+    expect(groups.map((g) => (g as { value: unknown }).value)).toEqual([
+      "Tech",
+      "Finance",
+      "Health",
+    ]);
     const tech = groups[0] as { count: number; aggregates: Record<string, unknown> };
     expect(tech.count).toBe(2);
     expect(tech.aggregates.revenue).toBe(4821 + 890);
@@ -103,7 +121,9 @@ describe("grouping", () => {
 
   it("collapsed groups hide their leaves", () => {
     const model = buildGroupModel(DATA, resolved, ["sector"], { "sector=Tech": false });
-    const techLeaves = model.filter((r) => r.kind === "leaf" && (r as { row: Row }).row.sector === "Tech");
+    const techLeaves = model.filter(
+      (r) => r.kind === "leaf" && (r as { row: Row }).row.sector === "Tech"
+    );
     expect(techLeaves).toHaveLength(0);
   });
 
@@ -117,7 +137,12 @@ describe("store integration", () => {
   it("setColumnFilter narrows the row model and resets page", () => {
     const t = createTable<Row>({ data: DATA, columns: COLS });
     t.setColumnFilter("sector", ["Tech"]);
-    expect(t.getRowModel().map((r) => r.id).sort()).toEqual([1, 4]);
+    expect(
+      t
+        .getRowModel()
+        .map((r) => r.id)
+        .sort()
+    ).toEqual([1, 4]);
     expect(t.getColumnFilter("sector")).toEqual(["Tech"]);
   });
 

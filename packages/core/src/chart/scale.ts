@@ -23,7 +23,7 @@ export interface LinearScale {
  */
 export function scaleLinear(
   domain: readonly [number, number],
-  range: readonly [number, number],
+  range: readonly [number, number]
 ): LinearScale {
   let [d0, d1] = domain;
   const [r0, r1] = range;
@@ -59,7 +59,7 @@ export interface LogScale {
  */
 export function scaleLog(
   domain: readonly [number, number],
-  range: readonly [number, number],
+  range: readonly [number, number]
 ): LogScale {
   const EPS = 1e-9;
   let [d0, d1] = domain;
@@ -88,7 +88,7 @@ export function scaleLog(
  */
 export function scaleTime(
   domain: readonly [number, number],
-  range: readonly [number, number],
+  range: readonly [number, number]
 ): LinearScale {
   return scaleLinear(domain, range);
 }
@@ -134,7 +134,7 @@ export interface BandOptions {
 export function scaleBand(
   domain: readonly string[],
   range: readonly [number, number],
-  options: BandOptions = {},
+  options: BandOptions = {}
 ): BandScale {
   const { paddingInner = 0.1, paddingOuter = 0.1 } = options;
   const [r0, r1] = range;

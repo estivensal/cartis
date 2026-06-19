@@ -9,6 +9,7 @@ versions may include breaking changes until 1.0.
 First tagged pre-release. Everything below ships in this version.
 
 ### `@cartis/core` (engine — zero deps, no React/DOM)
+
 - **Table:** `createTable` store (state + memoized filter→sort→paginate selectors),
   discriminated `ColumnDef` union, stable comparator policy (nulls-last, id tiebreak),
   multi-sort, 3-regime selection (incl. O(1) select-all-filtered), formatters.
@@ -25,6 +26,7 @@ First tagged pre-release. Everything below ships in this version.
   `stackSeries`, `lttb` downsampling, color scales (`sequential`/`diverging`).
 
 ### `@cartis/react` (bindings + styled components)
+
 - **`useTable`** (`useSyncExternalStore`), `useRowData`, headless primitives, `createColumnHelper`,
   controlled `state` + `onStateChange`, `useTablePersistence`.
 - **`DataGrid`:** unified toolbar (search/Group/Filters/Columns/Density/Export/shortcuts),
@@ -39,5 +41,6 @@ First tagged pre-release. Everything below ships in this version.
 - **Virtualization:** `useVirtualRows`, `useColumnVirtualizer`.
 
 ### Tooling
+
 - React-layer tests (vitest + Testing Library); 135 tests total.
 - CI (typecheck/test/build/size) and a `size-limit` bundle budget.

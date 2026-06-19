@@ -15,7 +15,7 @@ Headless-first, framework-agnostic tables and charts for data-dense applications
 
 Most data-grid libraries force a choice: take their markup and styles wholesale,
 or rebuild everything yourself. This one is **headless-first** — the library owns
-the *logic and state* (sorting, filtering, pagination, selection, scale math) and
+the _logic and state_ (sorting, filtering, pagination, selection, scale math) and
 nothing else. You compose your own UI, or drop in the pre-assembled `DataGrid`.
 
 Design goals:
@@ -77,11 +77,15 @@ import { DataGrid, type ReactColumnDef } from "@cartis/react";
 import "@cartis/react/styles.css";
 
 const columns: ReactColumnDef<Company>[] = [
-  { accessorKey: "name",    header: "Company", sortable: true },
-  { accessorKey: "revenue", header: "Revenue", sortable: true, align: "right",
-    cell: ({ value }) => `$${value}M` },
-  { accessorKey: "status",  header: "Status",
-    cell: ({ value }) => <StatusBadge status={value} /> },
+  { accessorKey: "name", header: "Company", sortable: true },
+  {
+    accessorKey: "revenue",
+    header: "Revenue",
+    sortable: true,
+    align: "right",
+    cell: ({ value }) => `$${value}M`,
+  },
+  { accessorKey: "status", header: "Status", cell: ({ value }) => <StatusBadge status={value} /> },
 ];
 
 <DataGrid data={companies} columns={columns} pageSize={10} selectable />;
@@ -94,16 +98,16 @@ import { useTable } from "@cartis/react";
 
 const table = useTable({ data: companies, columns, pageSize: 10 });
 
-table.getPageRows();       // current page (filtered + sorted), referentially stable
-table.getRowModel();       // full filtered + sorted set (the virtualization entry point)
-table.getState().sort;     // primary key: { id, dir } | null
-table.setSort("revenue");  // tri-state: asc → desc → off (replaces any multi-sort)
-table.setQuery("q");        // filter + reset to page 0
-table.toggleRow(id);        // selection
+table.getPageRows(); // current page (filtered + sorted), referentially stable
+table.getRowModel(); // full filtered + sorted set (the virtualization entry point)
+table.getState().sort; // primary key: { id, dir } | null
+table.setSort("revenue"); // tri-state: asc → desc → off (replaces any multi-sort)
+table.setQuery("q"); // filter + reset to page 0
+table.toggleRow(id); // selection
 
 // Multi-sort: cycle a column within the priority list (e.g. on shift-click).
 table.toggleSort("revenue", /* additive */ true);
-table.getSortBy();          // SortState[] — full ordered key list (primary first)
+table.getSortBy(); // SortState[] — full ordered key list (primary first)
 ```
 
 You render the markup — see `apps/showcase/src/App.tsx` (`RawTable`) for a fully
@@ -119,8 +123,8 @@ import "@cartis/react/styles.css";
   data={trend}
   x={(r) => r.month}
   series={[{ label: "AAPL", value: (r) => r.aapl }]}
-  renderer="svg"        // or "canvas" for very dense series
-  curve="monotone"      // Fritsch–Carlson — smooth, no overshoot
+  renderer="svg" // or "canvas" for very dense series
+  curve="monotone" // Fritsch–Carlson — smooth, no overshoot
 />;
 ```
 
@@ -134,7 +138,7 @@ Canvas resolves the tokens via `getComputedStyle` and redraws on theme change.
 ```tsx
 import { useVirtualRows } from "@cartis/react/virtual";
 
-const rows = table.getRowModel();              // full sorted+filtered array
+const rows = table.getRowModel(); // full sorted+filtered array
 const v = useVirtualRows({ count: rows.length, rowHeight: 32, scrollRef });
 // render only v.items; size an inner spacer to v.totalSize
 ```
@@ -147,7 +151,7 @@ Fixed-height windowing over the stable row model — no re-derivation, headless
 ```ts
 import { toCSV, toJSON } from "@cartis/core";
 
-toCSV(table.getRowModel(), table.getColumns());   // RFC 4180; display columns skipped
+toCSV(table.getRowModel(), table.getColumns()); // RFC 4180; display columns skipped
 toJSON(table.getRowModel(), table.getColumns(), { indent: 2 });
 ```
 
@@ -183,15 +187,15 @@ for a custom theme. The headless primitives ship **no** CSS at all.
 
 ## Roadmap
 
-| Phase | Scope | Status |
-|-------|-------|--------|
-| 1 | Monorepo, core engine, React bindings, styled DataGrid, tests | ✅ done |
-| 2 | Hand-rolled chart math (`@cartis/core/chart`) + SVG **and** Canvas renderers (`@cartis/react/charts`) | ✅ done |
-| 3 | Row virtualization (`@cartis/react/virtual`), CSV/JSON export (`@cartis/core`), multi-sort | ✅ done |
-| 4 | Continuous/time x-axis, zoom/pan, annotations, dual-axis, candlestick, scatter/bubble, sparklines, LTTB downsampling, color scales, headless `useChartLayout`, animations, a11y, image export | ✅ done |
-| 5 | DataGrid: per-column filters (+facets), column pin/resize/reorder/visibility, grouping + aggregation + footer totals, inline editing, server/manual mode, conditional formatting + clipboard | ✅ done |
-| 6 | HFT streaming (transactional/coalesced/per-row), `createColumnHelper`, controlled state + persistence, React tests; master-detail (chart-in-row), tree data, keyboard/range select, column virtualization, row reorder, context menu, auto-fit; combo/pie/heatmap charts, brush, legend-toggle, data labels, thresholds, error bars/bands, streaming, synced crosshair | ✅ done |
-| 7 | Release-readiness: CI, `size-limit` bundle budget, SSR-safety audit, canvas/SVG parity, expanded React tests, packaging metadata, `docs/` guides + API reference | ✅ done |
+| Phase | Scope                                                                                                                                                                                                                                                                                                                                                                  | Status  |
+| ----- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- |
+| 1     | Monorepo, core engine, React bindings, styled DataGrid, tests                                                                                                                                                                                                                                                                                                          | ✅ done |
+| 2     | Hand-rolled chart math (`@cartis/core/chart`) + SVG **and** Canvas renderers (`@cartis/react/charts`)                                                                                                                                                                                                                                                                  | ✅ done |
+| 3     | Row virtualization (`@cartis/react/virtual`), CSV/JSON export (`@cartis/core`), multi-sort                                                                                                                                                                                                                                                                             | ✅ done |
+| 4     | Continuous/time x-axis, zoom/pan, annotations, dual-axis, candlestick, scatter/bubble, sparklines, LTTB downsampling, color scales, headless `useChartLayout`, animations, a11y, image export                                                                                                                                                                          | ✅ done |
+| 5     | DataGrid: per-column filters (+facets), column pin/resize/reorder/visibility, grouping + aggregation + footer totals, inline editing, server/manual mode, conditional formatting + clipboard                                                                                                                                                                           | ✅ done |
+| 6     | HFT streaming (transactional/coalesced/per-row), `createColumnHelper`, controlled state + persistence, React tests; master-detail (chart-in-row), tree data, keyboard/range select, column virtualization, row reorder, context menu, auto-fit; combo/pie/heatmap charts, brush, legend-toggle, data labels, thresholds, error bars/bands, streaming, synced crosshair | ✅ done |
+| 7     | Release-readiness: CI, `size-limit` bundle budget, SSR-safety audit, canvas/SVG parity, expanded React tests, packaging metadata, `docs/` guides + API reference                                                                                                                                                                                                       | ✅ done |
 
 > Published under the `@cartis` scope — `@cartis/core` + `@cartis/react`.
 
@@ -199,16 +203,16 @@ for a custom theme. The headless primitives ship **no** CSS at all.
 
 ## Documentation
 
-| Guide | What it covers |
-|-------|----------------|
-| [Getting started](docs/getting-started.md) | Install, first DataGrid, first chart |
-| [Headless usage](docs/headless.md) | `useTable`, the core store, building custom UI |
-| [DataGrid recipes](docs/datagrid.md) | Filters, grouping, pinning, editing, master-detail, tree, selection |
-| [Charts](docs/charts.md) | Every chart type + shared options (zoom, stacking, legend, labels, bands) |
-| [High-frequency updates](docs/high-frequency-updates.md) | Transactions, rAF coalescing, per-row subscriptions, live grid |
-| [Theming](docs/theming.md) | `--ct-*` tokens, light/dark, custom themes, canvas re-theming |
-| [SSR / RSC](docs/ssr.md) | `"use client"` boundaries, why import is server-safe |
-| [API reference](docs/api-reference.md) | Exhaustive export list per package + subpath |
+| Guide                                                    | What it covers                                                            |
+| -------------------------------------------------------- | ------------------------------------------------------------------------- |
+| [Getting started](docs/getting-started.md)               | Install, first DataGrid, first chart                                      |
+| [Headless usage](docs/headless.md)                       | `useTable`, the core store, building custom UI                            |
+| [DataGrid recipes](docs/datagrid.md)                     | Filters, grouping, pinning, editing, master-detail, tree, selection       |
+| [Charts](docs/charts.md)                                 | Every chart type + shared options (zoom, stacking, legend, labels, bands) |
+| [High-frequency updates](docs/high-frequency-updates.md) | Transactions, rAF coalescing, per-row subscriptions, live grid            |
+| [Theming](docs/theming.md)                               | `--ct-*` tokens, light/dark, custom themes, canvas re-theming             |
+| [SSR / RSC](docs/ssr.md)                                 | `"use client"` boundaries, why import is server-safe                      |
+| [API reference](docs/api-reference.md)                   | Exhaustive export list per package + subpath                              |
 
 ---
 

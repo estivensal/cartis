@@ -2,8 +2,10 @@ import type { ReactNode } from "react";
 import { CartesianChart } from "./CartesianChart";
 import type { CartesianChartProps } from "./types";
 
-export interface CandlestickChartProps<T>
-  extends Omit<CartesianChartProps<T>, "series" | "renderTooltip"> {
+export interface CandlestickChartProps<T> extends Omit<
+  CartesianChartProps<T>,
+  "series" | "renderTooltip"
+> {
   open: (row: T, index: number) => number;
   high: (row: T, index: number) => number;
   low: (row: T, index: number) => number;
@@ -57,12 +59,16 @@ export function CandlestickChart<T>(props: CandlestickChartProps<T>): ReactNode 
         const yAt = layout.left.scale;
         const w = band.bandwidth() * candleWidth;
         return layout.data.map((row, i) => {
-          const o = open(row, i), h = high(row, i), l = low(row, i), c = close(row, i);
+          const o = open(row, i),
+            h = high(row, i),
+            l = low(row, i),
+            c = close(row, i);
           if (![o, h, l, c].every(Number.isFinite)) return null;
           const cx = band.centerAt(i);
           const up = c >= o;
-          const color = up ? upColor ?? UP_VAR : downColor ?? DOWN_VAR;
-          const yO = yAt(o), yC = yAt(c);
+          const color = up ? (upColor ?? UP_VAR) : (downColor ?? DOWN_VAR);
+          const yO = yAt(o),
+            yC = yAt(c);
           return (
             <g key={i} stroke={color} fill={color}>
               <line x1={cx} x2={cx} y1={yAt(h)} y2={yAt(l)} strokeWidth={1} />
@@ -86,7 +92,10 @@ export function CandlestickChart<T>(props: CandlestickChartProps<T>): ReactNode 
         const down = colorOf(4, downColor);
         for (let i = 0; i < layout.data.length; i++) {
           const row = layout.data[i] as T;
-          const o = open(row, i), h = high(row, i), l = low(row, i), c = close(row, i);
+          const o = open(row, i),
+            h = high(row, i),
+            l = low(row, i),
+            c = close(row, i);
           if (![o, h, l, c].every(Number.isFinite)) continue;
           const cx = band.centerAt(i);
           const color = c >= o ? up : down;
@@ -97,7 +106,8 @@ export function CandlestickChart<T>(props: CandlestickChartProps<T>): ReactNode 
           ctx.moveTo(cx, yAt(h));
           ctx.lineTo(cx, yAt(l));
           ctx.stroke();
-          const yO = yAt(o), yC = yAt(c);
+          const yO = yAt(o),
+            yC = yAt(c);
           ctx.fillRect(cx - w / 2, Math.min(yO, yC), w, Math.max(1, Math.abs(yO - yC)));
         }
       }}

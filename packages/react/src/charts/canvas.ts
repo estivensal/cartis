@@ -27,7 +27,7 @@ export function strokePath(
   curve: Curve,
   color: string,
   lineWidth = 2,
-  alpha = 1,
+  alpha = 1
 ): void {
   ctx.save();
   ctx.globalAlpha = alpha;
@@ -50,7 +50,7 @@ export function fillArea(
   baselineY: number,
   curve: Curve,
   color: string,
-  opacity = 0.15,
+  opacity = 0.15
 ): void {
   ctx.save();
   ctx.globalAlpha = opacity;
@@ -77,7 +77,7 @@ export function fillAreaBand(
   base: readonly Point[],
   curve: Curve,
   color: string,
-  opacity = 0.15,
+  opacity = 0.15
 ): void {
   if (top.length < 2) return;
   ctx.save();
@@ -108,7 +108,7 @@ export function fillRects(
   ctx: CanvasRenderingContext2D,
   rects: readonly Rect[],
   color: string,
-  alpha = 1,
+  alpha = 1
 ): void {
   ctx.save();
   ctx.globalAlpha = alpha;
@@ -124,7 +124,7 @@ export function strokeSegment(
   x1: number,
   y1: number,
   color: string,
-  lineWidth = 1,
+  lineWidth = 1
 ): void {
   ctx.strokeStyle = color;
   ctx.lineWidth = lineWidth;

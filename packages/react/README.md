@@ -17,14 +17,14 @@ import "@cartis/react/styles.css";
 
 ## Subpath entries (tree-shakeable)
 
-| Import | Contents |
-|--------|----------|
-| `@cartis/react` | `useTable`, `DataGrid`, headless primitives, virtual hooks, re-exported core |
-| `@cartis/react/headless` | `Table`/`THead`/`TBody`/`TR`/`TH`/`TD` (no CSS) |
-| `@cartis/react/datagrid` | `DataGrid` + building blocks |
-| `@cartis/react/charts` | SVG/Canvas charts: Line/Area/Bar/Candlestick/Scatter/Pie/Heatmap/Combo, Sparkline, Brush |
-| `@cartis/react/virtual` | `useVirtualRows`, `useColumnVirtualizer` |
-| `@cartis/react/styles.css` | design-token stylesheet (light + dark) |
+| Import                     | Contents                                                                                 |
+| -------------------------- | ---------------------------------------------------------------------------------------- |
+| `@cartis/react`            | `useTable`, `DataGrid`, headless primitives, virtual hooks, re-exported core             |
+| `@cartis/react/headless`   | `Table`/`THead`/`TBody`/`TR`/`TH`/`TD` (no CSS)                                          |
+| `@cartis/react/datagrid`   | `DataGrid` + building blocks                                                             |
+| `@cartis/react/charts`     | SVG/Canvas charts: Line/Area/Bar/Candlestick/Scatter/Pie/Heatmap/Combo, Sparkline, Brush |
+| `@cartis/react/virtual`    | `useVirtualRows`, `useColumnVirtualizer`                                                 |
+| `@cartis/react/styles.css` | design-token stylesheet (light + dark)                                                   |
 
 ## Headless
 

@@ -24,13 +24,17 @@ const TAU = Math.PI * 2;
 
 function arcPath(cx: number, cy: number, r: number, r0: number, a0: number, a1: number): string {
   const large = a1 - a0 > Math.PI ? 1 : 0;
-  const x0 = cx + r * Math.cos(a0), y0 = cy + r * Math.sin(a0);
-  const x1 = cx + r * Math.cos(a1), y1 = cy + r * Math.sin(a1);
+  const x0 = cx + r * Math.cos(a0),
+    y0 = cy + r * Math.sin(a0);
+  const x1 = cx + r * Math.cos(a1),
+    y1 = cy + r * Math.sin(a1);
   if (r0 <= 0) {
     return `M${cx},${cy} L${x0},${y0} A${r},${r} 0 ${large} 1 ${x1},${y1} Z`;
   }
-  const ix0 = cx + r0 * Math.cos(a1), iy0 = cy + r0 * Math.sin(a1);
-  const ix1 = cx + r0 * Math.cos(a0), iy1 = cy + r0 * Math.sin(a0);
+  const ix0 = cx + r0 * Math.cos(a1),
+    iy0 = cy + r0 * Math.sin(a1);
+  const ix1 = cx + r0 * Math.cos(a0),
+    iy1 = cy + r0 * Math.sin(a0);
   return `M${x0},${y0} A${r},${r} 0 ${large} 1 ${x1},${y1} L${ix0},${iy0} A${r0},${r0} 0 ${large} 0 ${ix1},${iy1} Z`;
 }
 
@@ -39,7 +43,17 @@ function arcPath(cx: number, cy: number, r: number, r0: number, a0: number, a1: 
  * and shows its value + share. Set `donut` (0–1) for a ring.
  */
 export function PieChart<T>(props: PieChartProps<T>): ReactNode {
-  const { data, value, label, width = 320, height = 240, donut = 0, colors, padAngle = 0, showLegend = true } = props;
+  const {
+    data,
+    value,
+    label,
+    width = 320,
+    height = 240,
+    donut = 0,
+    colors,
+    padAngle = 0,
+    showLegend = true,
+  } = props;
   const fmt = props.formatValue ?? String;
   const [hover, setHover] = useState<number | null>(null);
 
@@ -67,9 +81,17 @@ export function PieChart<T>(props: PieChartProps<T>): ReactNode {
   });
 
   return (
-    <div className={"ct-chart ct-chart--legend-right" + (props.className ? " " + props.className : "")}>
+    <div
+      className={"ct-chart ct-chart--legend-right" + (props.className ? " " + props.className : "")}
+    >
       <div className="ct-chart__plot" style={{ position: "relative" }}>
-        <svg className="ct-chart__svg" width={width} height={height} viewBox={`0 0 ${width} ${height}`} role="img">
+        <svg
+          className="ct-chart__svg"
+          width={width}
+          height={height}
+          viewBox={`0 0 ${width} ${height}`}
+          role="img"
+        >
           {slices.map((s) => (
             <path
               key={s.i}
@@ -83,7 +105,13 @@ export function PieChart<T>(props: PieChartProps<T>): ReactNode {
             />
           ))}
           {hover != null && (
-            <text x={cx} y={cy} className="ct-pie__center" textAnchor="middle" dominantBaseline="middle">
+            <text
+              x={cx}
+              y={cy}
+              className="ct-pie__center"
+              textAnchor="middle"
+              dominantBaseline="middle"
+            >
               {fmt(slices[hover]!.value)}
             </text>
           )}
@@ -94,7 +122,10 @@ export function PieChart<T>(props: PieChartProps<T>): ReactNode {
           {slices.map((s) => (
             <span
               key={s.i}
-              className={"ct-chart__legend-item" + (hover != null && hover !== s.i ? " ct-chart__legend-item--muted" : "")}
+              className={
+                "ct-chart__legend-item" +
+                (hover != null && hover !== s.i ? " ct-chart__legend-item--muted" : "")
+              }
               onPointerEnter={() => setHover(s.i)}
               onPointerLeave={() => setHover(null)}
             >

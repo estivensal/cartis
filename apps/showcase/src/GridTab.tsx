@@ -49,7 +49,10 @@ export function GridTab() {
         setRows((prev) => prev.map((r) => (r.id === rowId ? { ...r, [key]: value } : r)));
       }}
       rowContextMenu={(row) => [
-        { label: `Copy ${row.ticker}`, onSelect: () => void navigator.clipboard?.writeText(row.ticker) },
+        {
+          label: `Copy ${row.ticker}`,
+          onSelect: () => void navigator.clipboard?.writeText(row.ticker),
+        },
         { label: "Log row", onSelect: () => console.log(row) },
       ]}
       renderRowDetail={(c) => (

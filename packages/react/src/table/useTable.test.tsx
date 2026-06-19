@@ -44,7 +44,7 @@ describe("useTable", () => {
 
   it("reflects controlled `state` slices", () => {
     const { result } = renderHook(() =>
-      useTable<Row>({ data: DATA, columns: COLS, state: { sortBy: [{ id: "name", dir: "asc" }] } }),
+      useTable<Row>({ data: DATA, columns: COLS, state: { sortBy: [{ id: "name", dir: "asc" }] } })
     );
     expect(result.current.getRowModel().map((r) => r.name)).toEqual(["A", "B", "C"]);
   });

@@ -1,4 +1,4 @@
-import { useId, Fragment, type ReactNode } from "react";
+import { useId, type ReactNode } from "react";
 import { linePoints } from "@cartis/core/chart";
 import { CartesianChart } from "./CartesianChart";
 import { areaBandPath, downsamplePoints, linePath } from "./path";
@@ -43,9 +43,17 @@ export function LineChart<T>(props: LineChartProps<T>): ReactNode {
           {band && (
             <path
               d={areaBandPath(
-                linePoints(layout.data.map((r, i) => band.upper(r, i)), (i) => layout.xAt(i), (v) => layout.left.scale(v)),
-                linePoints(layout.data.map((r, i) => band.lower(r, i)), (i) => layout.xAt(i), (v) => layout.left.scale(v)),
-                curve,
+                linePoints(
+                  layout.data.map((r, i) => band.upper(r, i)),
+                  (i) => layout.xAt(i),
+                  (v) => layout.left.scale(v)
+                ),
+                linePoints(
+                  layout.data.map((r, i) => band.lower(r, i)),
+                  (i) => layout.xAt(i),
+                  (v) => layout.left.scale(v)
+                ),
+                curve
               )}
               fill={band.color ?? "var(--ct-chart-1)"}
               fillOpacity={band.opacity ?? 0.12}
@@ -53,55 +61,59 @@ export function LineChart<T>(props: LineChartProps<T>): ReactNode {
             />
           )}
           {layout.seriesLayout.map((sl) => {
-          if (sl.hidden) return;
-          const s = props.series[sl.index]!;
-          const yAt = layout.scaleFor(sl.axis);
-          const d = linePath(
-            downsamplePoints(
-              linePoints(sl.bands.map((b) => b.top), (i) => layout.xAt(i), (v) => yAt(v)),
-              maxPoints,
-            ),
-            curve,
-          );
-          const common = {
-            d,
-            fill: "none" as const,
-            strokeWidth: lineWidth,
-            strokeOpacity: emphasis(sl.index),
-            strokeLinejoin: "round" as const,
-            strokeLinecap: "round" as const,
-            className: "ct-chart__line",
-          };
-          if (threshold) {
-            // Split the stroke at the threshold y via two clip rects.
-            const ty = layout.left.scale(threshold.value);
-            const above = `${clipId}-a-${sl.index}`;
-            const below = `${clipId}-b-${sl.index}`;
-            const { x, y, width, height } = layout.plot;
-            return (
-              <g key={s.label}>
-                <defs>
-                  <clipPath id={above}>
-                    <rect x={x} y={y} width={width} height={Math.max(0, ty - y)} />
-                  </clipPath>
-                  <clipPath id={below}>
-                    <rect x={x} y={ty} width={width} height={Math.max(0, y + height - ty)} />
-                  </clipPath>
-                </defs>
-                <path {...common} stroke={threshold.above} clipPath={`url(#${above})`} />
-                <path {...common} stroke={threshold.below} clipPath={`url(#${below})`} />
-              </g>
+            if (sl.hidden) return;
+            const s = props.series[sl.index]!;
+            const yAt = layout.scaleFor(sl.axis);
+            const d = linePath(
+              downsamplePoints(
+                linePoints(
+                  sl.bands.map((b) => b.top),
+                  (i) => layout.xAt(i),
+                  (v) => yAt(v)
+                ),
+                maxPoints
+              ),
+              curve
             );
-          }
-          return (
-            <path
-              key={s.label}
-              {...common}
-              stroke={colorOf(sl.index, s.color)}
-              pathLength={props.animate ? 1 : undefined}
-              className={"ct-chart__line" + (props.animate ? " ct-chart__line--animate" : "")}
-            />
-          );
+            const common = {
+              d,
+              fill: "none" as const,
+              strokeWidth: lineWidth,
+              strokeOpacity: emphasis(sl.index),
+              strokeLinejoin: "round" as const,
+              strokeLinecap: "round" as const,
+              className: "ct-chart__line",
+            };
+            if (threshold) {
+              // Split the stroke at the threshold y via two clip rects.
+              const ty = layout.left.scale(threshold.value);
+              const above = `${clipId}-a-${sl.index}`;
+              const below = `${clipId}-b-${sl.index}`;
+              const { x, y, width, height } = layout.plot;
+              return (
+                <g key={s.label}>
+                  <defs>
+                    <clipPath id={above}>
+                      <rect x={x} y={y} width={width} height={Math.max(0, ty - y)} />
+                    </clipPath>
+                    <clipPath id={below}>
+                      <rect x={x} y={ty} width={width} height={Math.max(0, y + height - ty)} />
+                    </clipPath>
+                  </defs>
+                  <path {...common} stroke={threshold.above} clipPath={`url(#${above})`} />
+                  <path {...common} stroke={threshold.below} clipPath={`url(#${below})`} />
+                </g>
+              );
+            }
+            return (
+              <path
+                key={s.label}
+                {...common}
+                stroke={colorOf(sl.index, s.color)}
+                pathLength={props.animate ? 1 : undefined}
+                className={"ct-chart__line" + (props.animate ? " ct-chart__line--animate" : "")}
+              />
+            );
           })}
           {errorBars &&
             layout.seriesLayout.map((sl) =>
@@ -123,7 +135,7 @@ export function LineChart<T>(props: LineChartProps<T>): ReactNode {
                         <line x1={cx - 3} x2={cx + 3} y1={yLo} y2={yLo} />
                       </g>
                     );
-                  }),
+                  })
             )}
         </>
       )}
@@ -131,17 +143,36 @@ export function LineChart<T>(props: LineChartProps<T>): ReactNode {
         const { x, y, width: pw, height: ph } = layout.plot;
         // Confidence band (behind the lines).
         if (band) {
-          const upper = linePoints(layout.data.map((r, i) => band.upper(r, i)), (i) => layout.xAt(i), (v) => layout.left.scale(v));
-          const lower = linePoints(layout.data.map((r, i) => band.lower(r, i)), (i) => layout.xAt(i), (v) => layout.left.scale(v));
-          fillAreaBand(ctx, upper, lower, curve, colorOf(0, band.color ?? "var(--ct-chart-1)"), band.opacity ?? 0.12);
+          const upper = linePoints(
+            layout.data.map((r, i) => band.upper(r, i)),
+            (i) => layout.xAt(i),
+            (v) => layout.left.scale(v)
+          );
+          const lower = linePoints(
+            layout.data.map((r, i) => band.lower(r, i)),
+            (i) => layout.xAt(i),
+            (v) => layout.left.scale(v)
+          );
+          fillAreaBand(
+            ctx,
+            upper,
+            lower,
+            curve,
+            colorOf(0, band.color ?? "var(--ct-chart-1)"),
+            band.opacity ?? 0.12
+          );
         }
         layout.seriesLayout.forEach((sl) => {
           if (sl.hidden) return;
           const s = props.series[sl.index]!;
           const yAt = layout.scaleFor(sl.axis);
           const pts = downsamplePoints(
-            linePoints(sl.bands.map((b) => b.top), (i) => layout.xAt(i), (v) => yAt(v)),
-            maxPoints,
+            linePoints(
+              sl.bands.map((b) => b.top),
+              (i) => layout.xAt(i),
+              (v) => yAt(v)
+            ),
+            maxPoints
           );
           if (threshold) {
             // Clip to above/below the threshold y and stroke each half.

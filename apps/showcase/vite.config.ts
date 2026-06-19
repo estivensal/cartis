@@ -8,7 +8,10 @@ import path from "node:path";
 const devSrc = process.env.CARTIS_DEV === "src";
 const pkg = (...p: string[]) => path.resolve(__dirname, "../../packages", ...p);
 
-export default defineConfig({
+export default defineConfig(({ command }) => ({
+  // Project Pages serve under https://<user>.github.io/cartis/, so production
+  // assets need the repo-name prefix. Local dev (`vite`) stays at root.
+  base: command === "build" ? "/cartis/" : "/",
   plugins: [react()],
   resolve: {
     alias: devSrc
@@ -24,4 +27,4 @@ export default defineConfig({
         }
       : {},
   },
-});
+}));

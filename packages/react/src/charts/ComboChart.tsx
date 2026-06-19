@@ -57,7 +57,11 @@ export function ComboChart<T>(props: ComboChartProps<T>): ReactNode {
           const yAt = layout.scaleFor(sl.axis);
           const color = colorOf(sl.index, mark.color);
           const op = emphasis(sl.index);
-          const pts = linePoints(sl.bands.map((b) => b.top), (i) => layout.xAt(i), (v) => yAt(v));
+          const pts = linePoints(
+            sl.bands.map((b) => b.top),
+            (i) => layout.xAt(i),
+            (v) => yAt(v)
+          );
           if (mark.type === "bar" && layout.xBand) {
             const slotI = barMarks.indexOf(mark);
             const slot = layout.xBand.bandwidth() / nBars;
@@ -68,7 +72,7 @@ export function ComboChart<T>(props: ComboChartProps<T>): ReactNode {
               (i) => layout.xBand!.startAt(i) + slotI * slot + inset,
               barW,
               (v) => yAt(v),
-              layout.baselineY,
+              layout.baselineY
             );
             return (
               <g key={mark.label} fill={color} fillOpacity={op} className="ct-chart__bars">
@@ -109,7 +113,11 @@ export function ComboChart<T>(props: ComboChartProps<T>): ReactNode {
           const yAt = layout.scaleFor(sl.axis);
           const color = colorOf(sl.index, mark.color);
           const op = emphasis(sl.index);
-          const pts = linePoints(sl.bands.map((b) => b.top), (i) => layout.xAt(i), (v) => yAt(v));
+          const pts = linePoints(
+            sl.bands.map((b) => b.top),
+            (i) => layout.xAt(i),
+            (v) => yAt(v)
+          );
           if (mark.type === "bar" && layout.xBand) {
             const slotI = barMarks.indexOf(mark);
             const slot = layout.xBand.bandwidth() / nBars;
@@ -120,12 +128,20 @@ export function ComboChart<T>(props: ComboChartProps<T>): ReactNode {
               (i) => layout.xBand!.startAt(i) + slotI * slot + inset,
               barW,
               (v) => yAt(v),
-              layout.baselineY,
+              layout.baselineY
             );
             fillRects(ctx, rects, color, op);
             return;
           }
-          if (mark.type === "area") fillArea(ctx, pts, layout.baselineY, mark.curve ?? "monotone", color, (mark.fillOpacity ?? 0.15) * op);
+          if (mark.type === "area")
+            fillArea(
+              ctx,
+              pts,
+              layout.baselineY,
+              mark.curve ?? "monotone",
+              color,
+              (mark.fillOpacity ?? 0.15) * op
+            );
           strokePath(ctx, pts, mark.curve ?? "monotone", color, mark.lineWidth ?? 2, op);
         });
       }}

@@ -149,7 +149,9 @@ export function DataGridToolbar<T>({
               <button
                 key={d}
                 type="button"
-                className={"ct-menu__item ct-menu__item--btn" + (density === d ? " ct-menu__item--on" : "")}
+                className={
+                  "ct-menu__item ct-menu__item--btn" + (density === d ? " ct-menu__item--on" : "")
+                }
                 onClick={() => onSetDensity(d)}
               >
                 {d.charAt(0).toUpperCase() + d.slice(1)}
@@ -160,16 +162,29 @@ export function DataGridToolbar<T>({
         )}
         {exportable && (
           <Menu label="Export" align="right" title="Export data">
-            <button type="button" className="ct-menu__item ct-menu__item--btn" onClick={() => onExport("csv")}>
+            <button
+              type="button"
+              className="ct-menu__item ct-menu__item--btn"
+              onClick={() => onExport("csv")}
+            >
               CSV
             </button>
-            <button type="button" className="ct-menu__item ct-menu__item--btn" onClick={() => onExport("json")}>
+            <button
+              type="button"
+              className="ct-menu__item ct-menu__item--btn"
+              onClick={() => onExport("json")}
+            >
               JSON
             </button>
           </Menu>
         )}
         {showShortcuts && (
-          <button type="button" className="ct-tbtn ct-tbtn--icon" aria-label="Keyboard shortcuts" onClick={onOpenHelp}>
+          <button
+            type="button"
+            className="ct-tbtn ct-tbtn--icon"
+            aria-label="Keyboard shortcuts"
+            onClick={onOpenHelp}
+          >
             ?
           </button>
         )}

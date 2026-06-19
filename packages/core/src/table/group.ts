@@ -44,7 +44,7 @@ export function buildGroupModel<T>(
   columns: readonly ResolvedColumn<T>[],
   groupBy: readonly string[],
   expanded: Record<string, boolean>,
-  options: GroupOptions = {},
+  options: GroupOptions = {}
 ): GridRow<T>[] {
   const expandedDefault = options.expandedDefault ?? true;
   const out: GridRow<T>[] = [];
@@ -64,7 +64,7 @@ function groupInto<T>(
   parentKey: string,
   expanded: Record<string, boolean>,
   expandedDefault: boolean,
-  out: GridRow<T>[],
+  out: GridRow<T>[]
 ): void {
   const columnId = groupBy[depth] as string;
   const col = columns.find((c) => c.id === columnId);

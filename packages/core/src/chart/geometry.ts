@@ -42,7 +42,7 @@ function isFinitePoint(p: Point): boolean {
 export function linePoints(
   values: readonly (number | null | undefined)[],
   xAt: (index: number) => number,
-  yAt: (value: number) => number,
+  yAt: (value: number) => number
 ): Point[] {
   return values.map((v, i) => {
     const defined = v != null && Number.isFinite(v);
@@ -93,7 +93,7 @@ export function barRects(
   bandAt: (index: number) => number,
   width: number,
   yAt: (value: number) => number,
-  baselineY: number,
+  baselineY: number
 ): Rect[] {
   const rects: Rect[] = [];
   for (let i = 0; i < values.length; i++) {
@@ -116,7 +116,7 @@ export function bandRects(
   bands: readonly { base: number; top: number | null }[],
   bandAt: (index: number) => number,
   width: number,
-  yAt: (value: number) => number,
+  yAt: (value: number) => number
 ): Rect[] {
   const rects: Rect[] = [];
   for (let i = 0; i < bands.length; i++) {

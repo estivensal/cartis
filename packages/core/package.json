@@ -20,12 +20,18 @@
       "require": "./dist/chart.cjs"
     }
   },
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
   "scripts": {
     "build": "tsup",
     "dev": "tsup --watch",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepublishOnly": "vitest run && tsup"
   },
   "devDependencies": {
     "tsup": "^8.3.5",

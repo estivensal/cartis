@@ -76,7 +76,10 @@ export function niceTicks(min: number, max: number, count = 5): NiceTicks {
  * bounds are clamped up (log is undefined ≤ 0). Returns the nice power-of-10
  * bounds alongside the ticks so the scale domain and axis agree.
  */
-export function logTicks(min: number, max: number): {
+export function logTicks(
+  min: number,
+  max: number
+): {
   ticks: number[];
   niceMin: number;
   niceMax: number;

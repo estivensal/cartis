@@ -69,7 +69,12 @@ export function Sparkline({
       role="img"
     >
       {hasData && area && (
-        <path d={areaPath(pts, height - pad, curve)} fill={stroke} fillOpacity={0.18} stroke="none" />
+        <path
+          d={areaPath(pts, height - pad, curve)}
+          fill={stroke}
+          fillOpacity={0.18}
+          stroke="none"
+        />
       )}
       {hasData && (
         <path

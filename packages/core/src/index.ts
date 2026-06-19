@@ -28,26 +28,11 @@ export type {
 } from "./types";
 
 export { createTable } from "./table/store";
-export type {
-  TableInstance,
-  Listener,
-  RowTransaction,
-  TransactionOptions,
-} from "./table/store";
+export type { TableInstance, Listener, RowTransaction, TransactionOptions } from "./table/store";
 
 export { resolveColumn, resolveColumns, findColumn } from "./table/column";
-export {
-  buildSearchIndex,
-  filterRows,
-  sortRows,
-  paginate,
-  pageCount,
-} from "./table/selectors";
-export {
-  matchesColumnFilter,
-  applyColumnFilters,
-  distinctValues,
-} from "./table/filter";
+export { buildSearchIndex, filterRows, sortRows, paginate, pageCount } from "./table/selectors";
+export { matchesColumnFilter, applyColumnFilters, distinctValues } from "./table/filter";
 export { aggregate, aggregateRow } from "./table/aggregate";
 export {
   serializeTableState,
@@ -83,17 +68,8 @@ export {
 
 export { memo } from "./memo";
 
-export {
-  formatNumber,
-  formatCurrency,
-  formatPercent,
-  formatCompact,
-} from "./format";
-export type {
-  NumberFormatOptions,
-  CurrencyFormatOptions,
-  PercentFormatOptions,
-} from "./format";
+export { formatNumber, formatCurrency, formatPercent, formatCompact } from "./format";
+export type { NumberFormatOptions, CurrencyFormatOptions, PercentFormatOptions } from "./format";
 
 export { toCSV, toJSON } from "./export";
 export type { ExportColumn, CSVOptions, JSONExportOptions } from "./export";

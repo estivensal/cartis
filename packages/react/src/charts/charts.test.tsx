@@ -27,12 +27,16 @@ const SIZE = { width: 400, height: 200 } as const;
 
 describe("LineChart", () => {
   it("renders one line path per series", () => {
-    const { container } = render(<LineChart data={DATA} x={(r) => r.m} series={SERIES} {...SIZE} />);
+    const { container } = render(
+      <LineChart data={DATA} x={(r) => r.m} series={SERIES} {...SIZE} />
+    );
     expect(container.querySelectorAll("path.ct-chart__line")).toHaveLength(2);
   });
 
   it("clicking a legend item hides that series (and clicking again restores it)", () => {
-    const { container } = render(<LineChart data={DATA} x={(r) => r.m} series={SERIES} {...SIZE} />);
+    const { container } = render(
+      <LineChart data={DATA} x={(r) => r.m} series={SERIES} {...SIZE} />
+    );
     const legendB = screen.getByRole("button", { name: /B/ });
     fireEvent.click(legendB);
     expect(container.querySelectorAll("path.ct-chart__line")).toHaveLength(1);
@@ -49,7 +53,9 @@ describe("LineChart", () => {
 
 describe("AreaChart", () => {
   it("renders an area fill + a line per series", () => {
-    const { container } = render(<AreaChart data={DATA} x={(r) => r.m} series={SERIES} {...SIZE} />);
+    const { container } = render(
+      <AreaChart data={DATA} x={(r) => r.m} series={SERIES} {...SIZE} />
+    );
     expect(container.querySelectorAll("path.ct-chart__area").length).toBeGreaterThanOrEqual(1);
     expect(container.querySelectorAll("path.ct-chart__line").length).toBe(2);
   });
@@ -63,7 +69,9 @@ describe("BarChart", () => {
   });
 
   it("stacked bars still render every segment", () => {
-    const { container } = render(<BarChart data={DATA} x={(r) => r.m} series={SERIES} stacked {...SIZE} />);
+    const { container } = render(
+      <BarChart data={DATA} x={(r) => r.m} series={SERIES} stacked {...SIZE} />
+    );
     expect(container.querySelectorAll(".ct-chart__bars rect")).toHaveLength(6);
   });
 });
@@ -79,7 +87,7 @@ describe("ComboChart", () => {
           { type: "bar", label: "A", value: (r) => r.a },
           { type: "line", label: "B", value: (r) => r.b, axis: "right" },
         ]}
-      />,
+      />
     );
     expect(container.querySelectorAll(".ct-chart__bars rect").length).toBeGreaterThan(0);
     expect(container.querySelectorAll("path.ct-chart__line").length).toBe(1);
@@ -89,7 +97,7 @@ describe("ComboChart", () => {
 describe("PieChart", () => {
   it("renders a slice per datum + a legend", () => {
     const { container } = render(
-      <PieChart data={DATA} value={(r) => r.a} label={(r) => r.m} width={240} height={200} />,
+      <PieChart data={DATA} value={(r) => r.a} label={(r) => r.m} width={240} height={200} />
     );
     // One arc path per datum (no axis paths in a pie).
     expect(container.querySelectorAll("svg path")).toHaveLength(3);
@@ -105,7 +113,14 @@ describe("HeatmapChart", () => {
       { x: "Q1", y: "B", v: 3 },
     ];
     const { container } = render(
-      <HeatmapChart data={heat} x={(d) => d.x} y={(d) => d.y} value={(d) => d.v} width={300} height={200} />,
+      <HeatmapChart
+        data={heat}
+        x={(d) => d.x}
+        y={(d) => d.y}
+        value={(d) => d.v}
+        width={300}
+        height={200}
+      />
     );
     expect(container.querySelectorAll("svg rect")).toHaveLength(3);
   });

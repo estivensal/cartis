@@ -18,7 +18,7 @@ function numbers(values: readonly unknown[]): number[] {
 export function aggregate<T>(
   agg: Aggregator<T>,
   col: ResolvedColumn<T>,
-  rows: readonly T[],
+  rows: readonly T[]
 ): unknown {
   const values = rows.map((r) => col.getValue(r));
   if (typeof agg === "function") return agg(values, rows as T[]);
@@ -56,7 +56,7 @@ export function aggregate<T>(
  */
 export function aggregateRow<T>(
   columns: readonly ResolvedColumn<T>[],
-  rows: readonly T[],
+  rows: readonly T[]
 ): Record<string, unknown> {
   const out: Record<string, unknown> = {};
   for (const col of columns) {

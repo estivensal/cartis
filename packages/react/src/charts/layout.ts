@@ -116,7 +116,7 @@ function resolvePadding<T>(props: CartesianChartProps<T>, hasRight: boolean): Pa
 }
 
 function seriesAxis<T>(s: ChartSeries<T>, stacked: boolean): YAxisSide {
-  return stacked ? "left" : s.axis ?? "left";
+  return stacked ? "left" : (s.axis ?? "left");
 }
 
 /** Build a scale + ticks + baseline for one axis from its data domain. */
@@ -127,7 +127,7 @@ function buildAxis(
   pixelRange: [number, number],
   tickCount: number,
   format: (v: number) => string,
-  label: string | undefined,
+  label: string | undefined
 ): AxisModel {
   let scale: ScaleFn;
   let ticks: AxisTick[];
@@ -151,7 +151,7 @@ function buildAxis(
 
 export function computeLayout<T>(
   props: CartesianChartProps<T>,
-  options: LayoutOptions = {},
+  options: LayoutOptions = {}
 ): ChartLayout<T> {
   const width = props.width ?? 640;
   const height = props.height ?? 280;
@@ -180,7 +180,7 @@ export function computeLayout<T>(
   const rawValues = props.series.map((s, si) =>
     options.hiddenSeries?.has(si)
       ? props.data.map(() => null)
-      : props.data.map((row, i) => s.value(row, i)),
+      : props.data.map((row, i) => s.value(row, i))
   );
 
   // Resolve each series' axis + bands. Stacking applies to the left axis only.
@@ -202,7 +202,9 @@ export function computeLayout<T>(
 
   // ── Domains ──
   const leftDomain = domainFor("left", seriesLayout, stacks, options, props.yScale);
-  const hasData = leftDomain.hasData || (hasRight && domainFor("right", seriesLayout, null, options, props.yScaleRight).hasData);
+  const hasData =
+    leftDomain.hasData ||
+    (hasRight && domainFor("right", seriesLayout, null, options, props.yScaleRight).hasData);
 
   const left = buildAxis(
     "left",
@@ -211,7 +213,7 @@ export function computeLayout<T>(
     pixelRange,
     yTickCount,
     fmtL,
-    props.yAxisLabel,
+    props.yAxisLabel
   );
   let right: AxisModel | undefined;
   if (hasRight) {
@@ -223,7 +225,7 @@ export function computeLayout<T>(
       pixelRange,
       yTickCount,
       fmtR,
-      props.yAxisLabelRight,
+      props.yAxisLabelRight
     );
   }
 
@@ -286,7 +288,7 @@ function buildXAxis(
   xRaw: readonly (string | number | Date)[],
   range: [number, number],
   forced: XType | undefined,
-  fmtX: ((label: string, index: number) => string) | undefined,
+  fmtX: ((label: string, index: number) => string) | undefined
 ): XAxis {
   const kind = forced ?? inferXType(xRaw);
   const categories = xRaw.map((v) => (v instanceof Date ? v.toISOString() : String(v)));
@@ -366,7 +368,15 @@ function buildXAxis(
     return best;
   };
 
-  return { kind, categories, positions, at: (i) => positions[i] as number, labelAt, nearestIndex, ticks };
+  return {
+    kind,
+    categories,
+    positions,
+    at: (i) => positions[i] as number,
+    labelAt,
+    nearestIndex,
+    ticks,
+  };
 }
 
 /** Compute the [min, max] data domain for one axis. */
@@ -375,7 +385,7 @@ function domainFor(
   seriesLayout: readonly SeriesLayout[],
   stacks: ReturnType<typeof stackSeries> | null,
   options: LayoutOptions,
-  scaleMode: AxisScale | undefined,
+  scaleMode: AxisScale | undefined
 ): { domain: [number, number]; hasData: boolean } {
   const log = scaleMode === "log";
 

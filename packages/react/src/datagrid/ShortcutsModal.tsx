@@ -32,7 +32,13 @@ export function ShortcutsModal({
 
   return (
     <div className="ct-modal__backdrop" onClick={onClose}>
-      <div className="ct-modal" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts" onClick={(e) => e.stopPropagation()}>
+      <div
+        className="ct-modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Keyboard shortcuts"
+        onClick={(e) => e.stopPropagation()}
+      >
         <div className="ct-modal__head">
           <strong>Keyboard shortcuts</strong>
           <button type="button" className="ct-modal__close" onClick={onClose} aria-label="Close">

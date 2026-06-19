@@ -9,22 +9,76 @@
     "build:packages": "pnpm -r --filter \"./packages/*\" build",
     "typecheck": "tsc -p tsconfig.json",
     "test": "pnpm -r --filter \"./packages/*\" test",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "size": "size-limit",
     "clean": "pnpm -r exec rm -rf dist tsconfig.tsbuildinfo"
   },
   "size-limit": [
-    { "name": "@cartis/core", "path": "packages/core/dist/index.js", "limit": "13 kB" },
-    { "name": "@cartis/core/chart", "path": "packages/core/dist/chart.js", "limit": "10 kB" },
-    { "name": "@cartis/react (headless useTable)", "path": "packages/react/dist/index.js", "import": "{ useTable }", "ignore": ["react", "react-dom", "@cartis/core"], "limit": "8 kB" },
-    { "name": "@cartis/react/datagrid", "path": "packages/react/dist/datagrid.js", "ignore": ["react", "react-dom", "@cartis/core"], "limit": "22 kB" },
-    { "name": "@cartis/react/charts", "path": "packages/react/dist/charts.js", "ignore": ["react", "react-dom"], "limit": "26 kB" },
-    { "name": "@cartis/react/virtual", "path": "packages/react/dist/virtual.js", "ignore": ["react", "react-dom"], "limit": "3 kB" }
+    {
+      "name": "@cartis/core",
+      "path": "packages/core/dist/index.js",
+      "limit": "13 kB"
+    },
+    {
+      "name": "@cartis/core/chart",
+      "path": "packages/core/dist/chart.js",
+      "limit": "10 kB"
+    },
+    {
+      "name": "@cartis/react (headless useTable)",
+      "path": "packages/react/dist/index.js",
+      "import": "{ useTable }",
+      "ignore": [
+        "react",
+        "react-dom",
+        "@cartis/core"
+      ],
+      "limit": "8 kB"
+    },
+    {
+      "name": "@cartis/react/datagrid",
+      "path": "packages/react/dist/datagrid.js",
+      "ignore": [
+        "react",
+        "react-dom",
+        "@cartis/core"
+      ],
+      "limit": "22 kB"
+    },
+    {
+      "name": "@cartis/react/charts",
+      "path": "packages/react/dist/charts.js",
+      "ignore": [
+        "react",
+        "react-dom"
+      ],
+      "limit": "26 kB"
+    },
+    {
+      "name": "@cartis/react/virtual",
+      "path": "packages/react/dist/virtual.js",
+      "ignore": [
+        "react",
+        "react-dom"
+      ],
+      "limit": "3 kB"
+    }
   ],
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@size-limit/preset-small-lib": "^11.1.6",
+    "eslint": "^10.5.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.6.0",
+    "prettier": "^3.8.4",
     "size-limit": "^11.1.6",
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
+    "typescript-eslint": "^8.61.1",
     "vitest": "^2.1.8"
   },
   "packageManager": "pnpm@10.28.2",

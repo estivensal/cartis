@@ -71,7 +71,7 @@ function rectsFor<T>(
   slotIndex: number,
   n: number,
   barPadding: number,
-  stacked: boolean,
+  stacked: boolean
 ): Rect[] {
   const yAt = layout.scaleFor(sl.axis);
   // BarChart forces xType "band", so xBand is always present here.
@@ -89,6 +89,6 @@ function rectsFor<T>(
     (i) => band.startAt(i) + slotIndex * slot + inset,
     barW,
     yAt,
-    layout.baselineY,
+    layout.baselineY
   );
 }

@@ -10,13 +10,7 @@ import type {
 } from "../types";
 import { memo } from "../memo";
 import { resolveColumns } from "./column";
-import {
-  buildSearchIndex,
-  filterRows,
-  pageCount,
-  paginate,
-  sortRows,
-} from "./selectors";
+import { buildSearchIndex, filterRows, pageCount, paginate, sortRows } from "./selectors";
 import { applyColumnFilters, distinctValues } from "./filter";
 import { aggregateRow } from "./aggregate";
 import { buildGroupModel, type GridRow } from "./group";
@@ -63,7 +57,9 @@ export interface TableInstance<T> {
   setState(updater: Partial<TableState<T>> | ((prev: TableState<T>) => TableState<T>)): void;
   subscribe(listener: Listener): () => void;
   /** Sync externally-owned options (data, columns, pageSize, rowCount) into state. */
-  setOptions(opts: Partial<Pick<TableOptions<T>, "data" | "columns" | "pageSize" | "rowCount">>): void;
+  setOptions(
+    opts: Partial<Pick<TableOptions<T>, "data" | "columns" | "pageSize" | "rowCount">>
+  ): void;
   getRowId(row: T): RowId;
 
   // ── High-frequency / streaming updates ──
@@ -156,14 +152,12 @@ export interface TableInstance<T> {
 }
 
 export function createTable<T>(options: TableOptions<T>): TableInstance<T> {
-  const getRowId: (row: T) => RowId =
-    options.getRowId ?? ((row: T) => (row as { id: RowId }).id);
+  const getRowId: (row: T) => RowId = options.getRowId ?? ((row: T) => (row as { id: RowId }).id);
 
   // Seed the sort: an explicit `sortBy` list wins; otherwise lift a single
   // `sort` into a one-element list. `sort` is kept as a mirror of `sortBy[0]`.
   const initialSortBy: SortState[] =
-    options.initialState?.sortBy ??
-    (options.initialState?.sort ? [options.initialState.sort] : []);
+    options.initialState?.sortBy ?? (options.initialState?.sort ? [options.initialState.sort] : []);
 
   // Seed pinning from the columns' `pin` unless explicitly provided.
   const initResolved = resolveColumns(options.columns);
@@ -212,7 +206,7 @@ export function createTable<T>(options: TableOptions<T>): TableInstance<T> {
   // ── Memoized derivation chain. Each reads the current `state` binding. ──
   const columnsMemo = memo(
     () => [state.columns] as const,
-    ([columns]) => resolveColumns(columns),
+    ([columns]) => resolveColumns(columns)
   );
   // O(1) row lookup, rebuilt only when the data array identity changes.
   const rowIndexMemo = memo(
@@ -221,41 +215,36 @@ export function createTable<T>(options: TableOptions<T>): TableInstance<T> {
       const map = new Map<RowId, T>();
       for (const row of data) map.set(getRowId(row), row);
       return map;
-    },
+    }
   );
   const searchIndexMemo = memo(
     () => [state.data, columnsMemo()] as const,
-    ([data, columns]) => buildSearchIndex(data, columns),
+    ([data, columns]) => buildSearchIndex(data, columns)
   );
   // Global text filter, then per-column filters. In manual (server) mode the
   // data is already filtered/sorted/paged upstream — pass it straight through.
   const textFilteredMemo = memo(
     () => [state.data, state.query, searchIndexMemo()] as const,
-    ([data, query, index]) => filterRows(data, query, index),
+    ([data, query, index]) => filterRows(data, query, index)
   );
   const filteredMemo = memo(
-    () => [textFilteredMemo(), columnsMemo(), state.columnFilters, state.manual, state.data] as const,
+    () =>
+      [textFilteredMemo(), columnsMemo(), state.columnFilters, state.manual, state.data] as const,
     ([base, columns, filters, manual, data]) =>
-      manual ? data : applyColumnFilters(base, columns, filters),
+      manual ? data : applyColumnFilters(base, columns, filters)
   );
   const sortedMemo = memo(
     () => [filteredMemo(), columnsMemo(), state.sortBy, state.manual] as const,
     ([filtered, columns, sortBy, manual]) =>
-      manual ? (filtered as T[]) : sortRows(filtered, columns, sortBy, getRowId),
+      manual ? (filtered as T[]) : sortRows(filtered, columns, sortBy, getRowId)
   );
   const pageRowsMemo = memo(
     () => [sortedMemo(), state.page, state.pageSize, state.manual] as const,
-    ([sorted, page, size, manual]) => (manual ? sorted : paginate(sorted, page, size)),
+    ([sorted, page, size, manual]) => (manual ? sorted : paginate(sorted, page, size))
   );
   const visibleColumnsMemo = memo(
-    () =>
-      [
-        columnsMemo(),
-        state.columnOrder,
-        state.columnVisibility,
-        state.columnPinning,
-      ] as const,
-    ([columns, order, visibility, pinning]) => arrangeColumns(columns, order, visibility, pinning),
+    () => [columnsMemo(), state.columnOrder, state.columnVisibility, state.columnPinning] as const,
+    ([columns, order, visibility, pinning]) => arrangeColumns(columns, order, visibility, pinning)
   );
   // Grid rows are built from the current PAGE slice so grouping respects
   // pagination (groups form within each page). Ungrouped → page rows as leaves.
@@ -264,26 +253,25 @@ export function createTable<T>(options: TableOptions<T>): TableInstance<T> {
     ([pageRows, columns, groupBy, expanded]) =>
       groupBy.length
         ? buildGroupModel(pageRows, columns, groupBy, expanded)
-        : pageRows.map((row) => ({ kind: "leaf" as const, row, depth: 0 })),
+        : pageRows.map((row) => ({ kind: "leaf" as const, row, depth: 0 }))
   );
   const footerMemo = memo(
     () => [visibleColumnsMemo(), filteredMemo()] as const,
-    ([columns, filtered]) => aggregateRow(columns, filtered),
+    ([columns, filtered]) => aggregateRow(columns, filtered)
   );
   const pageIdsMemo = memo(
     () => [pageRowsMemo()] as const,
-    ([rows]) => rows.map(getRowId),
+    ([rows]) => rows.map(getRowId)
   );
   const selectedRowsMemo = memo(
     () => [state.selection, state.data, filteredMemo()] as const,
-    ([selection, data, filtered]) => selectedRows(selection, data, filtered, getRowId),
+    ([selection, data, filtered]) => selectedRows(selection, data, filtered, getRowId)
   );
 
   function setState(
-    updater: Partial<TableState<T>> | ((prev: TableState<T>) => TableState<T>),
+    updater: Partial<TableState<T>> | ((prev: TableState<T>) => TableState<T>)
   ): void {
-    const next =
-      typeof updater === "function" ? updater(state) : { ...state, ...updater };
+    const next = typeof updater === "function" ? updater(state) : { ...state, ...updater };
     if (next === state) return;
     state = next;
     emit();
@@ -426,7 +414,7 @@ export function createTable<T>(options: TableOptions<T>): TableInstance<T> {
       state.manual
         ? pageCount(rowCount ?? state.data.length, state.pageSize)
         : pageCount(filteredMemo().length, state.pageSize),
-    getTotalRows: () => (state.manual ? rowCount ?? state.data.length : filteredMemo().length),
+    getTotalRows: () => (state.manual ? (rowCount ?? state.data.length) : filteredMemo().length),
 
     setSort(columnId) {
       setState((prev) => withSortBy(prev, cycleSingle(prev.sort, columnId)));
@@ -458,7 +446,7 @@ export function createTable<T>(options: TableOptions<T>): TableInstance<T> {
     },
     setPage(page) {
       setState((prev) => {
-        const total = prev.manual ? rowCount ?? prev.data.length : filteredMemo().length;
+        const total = prev.manual ? (rowCount ?? prev.data.length) : filteredMemo().length;
         const max = pageCount(total, prev.pageSize) - 1;
         const clamped = Math.min(Math.max(0, page), Math.max(0, max));
         return clamped === prev.page ? prev : { ...prev, page: clamped };
@@ -482,7 +470,9 @@ export function createTable<T>(options: TableOptions<T>): TableInstance<T> {
       setState((prev) => ({ ...prev, columnFilters: filters, page: 0 }));
     },
     clearColumnFilters() {
-      setState((prev) => (prev.columnFilters.length ? { ...prev, columnFilters: [], page: 0 } : prev));
+      setState((prev) =>
+        prev.columnFilters.length ? { ...prev, columnFilters: [], page: 0 } : prev
+      );
     },
 
     // ── Column state ──
@@ -505,8 +495,9 @@ export function createTable<T>(options: TableOptions<T>): TableInstance<T> {
     },
     moveColumn(id, toIndex) {
       setState((prev) => {
-        const current =
-          prev.columnOrder.length ? prev.columnOrder.slice() : columnsMemo().map((c) => c.id);
+        const current = prev.columnOrder.length
+          ? prev.columnOrder.slice()
+          : columnsMemo().map((c) => c.id);
         const from = current.indexOf(id);
         if (from === -1) return prev;
         current.splice(from, 1);
@@ -633,7 +624,7 @@ function arrangeColumns<T>(
   columns: readonly ResolvedColumn<T>[],
   order: readonly string[],
   visibility: Readonly<Record<string, boolean>>,
-  pinning: { left: string[]; right: string[] },
+  pinning: { left: string[]; right: string[] }
 ): ResolvedColumn<T>[] {
   let ordered: ResolvedColumn<T>[];
   if (order.length) {

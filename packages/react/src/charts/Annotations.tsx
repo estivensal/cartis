@@ -69,7 +69,12 @@ export function AnnotationLayer<T>({
                   style={a.color ? { fill: a.color } : undefined}
                 />
                 {a.label && (
-                  <text x={plot.x + 4} y={Math.min(y1, y2) + 12} className="ct-chart__ref-label" style={textStyle(a.color)}>
+                  <text
+                    x={plot.x + 4}
+                    y={Math.min(y1, y2) + 12}
+                    className="ct-chart__ref-label"
+                    style={textStyle(a.color)}
+                  >
                     {a.label}
                   </text>
                 )}
@@ -89,7 +94,12 @@ export function AnnotationLayer<T>({
                   style={lineStyle(a.color, a.dashed)}
                 />
                 {a.label && (
-                  <text x={x + 4} y={plot.y + 12} className="ct-chart__ref-label" style={textStyle(a.color)}>
+                  <text
+                    x={x + 4}
+                    y={plot.y + 12}
+                    className="ct-chart__ref-label"
+                    style={textStyle(a.color)}
+                  >
                     {a.label}
                   </text>
                 )}
@@ -101,9 +111,20 @@ export function AnnotationLayer<T>({
             const y = yScaleFor(a.axis)(a.value);
             return (
               <g key={i}>
-                <circle cx={x} cy={y} r={4} className="ct-chart__ref-point" style={a.color ? { fill: a.color } : undefined} />
+                <circle
+                  cx={x}
+                  cy={y}
+                  r={4}
+                  className="ct-chart__ref-point"
+                  style={a.color ? { fill: a.color } : undefined}
+                />
                 {a.label && (
-                  <text x={x + 7} y={y - 6} className="ct-chart__ref-label" style={textStyle(a.color)}>
+                  <text
+                    x={x + 7}
+                    y={y - 6}
+                    className="ct-chart__ref-label"
+                    style={textStyle(a.color)}
+                  >
                     {a.label}
                   </text>
                 )}

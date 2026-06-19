@@ -28,13 +28,12 @@ export interface UseChartLayoutResult<T> {
  */
 export function useChartLayout<T>(
   props: CartesianChartProps<T>,
-  options?: LayoutOptions,
+  options?: LayoutOptions
 ): UseChartLayoutResult<T> {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const responsive = props.width == null;
   const measured = useMeasuredWidth(containerRef, responsive);
   const width = props.width ?? measured;
-  const layout =
-    width != null && width > 0 ? computeLayout({ ...props, width }, options) : null;
+  const layout = width != null && width > 0 ? computeLayout({ ...props, width }, options) : null;
   return { containerRef, layout };
 }

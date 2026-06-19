@@ -34,11 +34,12 @@ export function renderFooter<T>(col: ResolvedColumn<T>, value: unknown): ReactNo
 export function aggLabel<T>(col: ResolvedColumn<T>): string {
   const agg = col.aggregate;
   if (typeof agg === "function") return "AGG";
-  return agg ? AGG_LABELS[agg] ?? agg.toUpperCase() : "";
+  return agg ? (AGG_LABELS[agg] ?? agg.toUpperCase()) : "";
 }
 
 export function formatAgg(value: unknown): string {
-  if (typeof value === "number") return Number.isInteger(value) ? value.toLocaleString() : value.toFixed(2);
+  if (typeof value === "number")
+    return Number.isInteger(value) ? value.toLocaleString() : value.toFixed(2);
   return String(value ?? "");
 }
 

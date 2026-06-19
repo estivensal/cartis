@@ -83,11 +83,7 @@ export function areaPath(points: readonly Point[], baselineY: number, curve: Cur
  * so adjacent layers share an exact boundary (no slivers or overlaps). Assumes
  * aligned, gapless `top`/`base` of equal length (stacking fills gaps with 0).
  */
-export function areaBandPath(
-  top: readonly Point[],
-  base: readonly Point[],
-  curve: Curve,
-): string {
+export function areaBandPath(top: readonly Point[], base: readonly Point[], curve: Curve): string {
   if (top.length < 2) return "";
   const first = top[0] as Point;
   const lastBase = base[base.length - 1] as Point;

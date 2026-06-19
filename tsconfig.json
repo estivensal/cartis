@@ -15,10 +15,6 @@
       "@cartis/react/virtual": ["packages/react/src/virtual/index.ts"]
     }
   },
-  "include": [
-    "packages/core/src",
-    "packages/react/src",
-    "apps/showcase/src"
-  ],
+  "include": ["packages/core/src", "packages/react/src", "apps/showcase/src"],
   "exclude": ["**/dist", "**/node_modules"]
 }

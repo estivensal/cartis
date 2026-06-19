@@ -40,7 +40,14 @@ export { exportChartSVG, exportChartPNG } from "./exportImage";
 
 // Headless layout model + scale type for fully custom marks.
 export { computeLayout } from "./layout";
-export type { ChartLayout, AxisModel, AxisTick, SeriesLayout, ScaleFn, LayoutOptions } from "./layout";
+export type {
+  ChartLayout,
+  AxisModel,
+  AxisTick,
+  SeriesLayout,
+  ScaleFn,
+  LayoutOptions,
+} from "./layout";
 
 export type {
   ChartRenderer,

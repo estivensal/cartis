@@ -27,7 +27,10 @@ export interface GridNavigation {
     onKeyDown: (e: React.KeyboardEvent) => void;
   };
   /** Spread on each body cell. */
-  cellProps: (r: number, c: number) => {
+  cellProps: (
+    r: number,
+    c: number
+  ) => {
     role: "gridcell";
     tabIndex: number;
     "data-r": number;
@@ -65,7 +68,7 @@ export function useGridNavigation(options: GridNavOptions): GridNavigation {
   useEffect(() => {
     if (!active || !gridRef.current) return;
     const el = gridRef.current.querySelector<HTMLElement>(
-      `[data-r="${active.r}"][data-c="${active.c}"]`,
+      `[data-r="${active.r}"][data-c="${active.c}"]`
     );
     el?.focus({ preventScroll: false });
   }, [active]);
@@ -79,7 +82,10 @@ export function useGridNavigation(options: GridNavOptions): GridNavigation {
         return next;
       });
     },
-    [rowCount, colCount],
+    // clampR/clampC derive solely from rowCount/colCount; listing the bounds
+    // (not the per-render closures) keeps `move` stable without going stale.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [rowCount, colCount]
   );
 
   const onKeyDown = (e: React.KeyboardEvent) => {
@@ -98,14 +104,30 @@ export function useGridNavigation(options: GridNavOptions): GridNavigation {
     }
     const extend = range && e.shiftKey;
     switch (key) {
-      case "ArrowUp": move(-1, 0, extend); break;
-      case "ArrowDown": move(1, 0, extend); break;
-      case "ArrowLeft": move(0, -1, extend); break;
-      case "ArrowRight": move(0, 1, extend); break;
-      case "Home": setActive((p) => (p ? { r: p.r, c: 0 } : { r: 0, c: 0 })); break;
-      case "End": setActive((p) => (p ? { r: p.r, c: colCount - 1 } : { r: 0, c: colCount - 1 })); break;
-      case "PageUp": move(-pageSize, 0, extend); break;
-      case "PageDown": move(pageSize, 0, extend); break;
+      case "ArrowUp":
+        move(-1, 0, extend);
+        break;
+      case "ArrowDown":
+        move(1, 0, extend);
+        break;
+      case "ArrowLeft":
+        move(0, -1, extend);
+        break;
+      case "ArrowRight":
+        move(0, 1, extend);
+        break;
+      case "Home":
+        setActive((p) => (p ? { r: p.r, c: 0 } : { r: 0, c: 0 }));
+        break;
+      case "End":
+        setActive((p) => (p ? { r: p.r, c: colCount - 1 } : { r: 0, c: colCount - 1 }));
+        break;
+      case "PageUp":
+        move(-pageSize, 0, extend);
+        break;
+      case "PageDown":
+        move(pageSize, 0, extend);
+        break;
       case "Enter":
       case "F2":
         if (active) onActivate?.(active.r, active.c);

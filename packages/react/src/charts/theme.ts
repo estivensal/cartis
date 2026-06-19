@@ -51,7 +51,7 @@ export function useThemeVersion(): number {
 export function useResolvedTokens(
   ref: RefObject<Element | null>,
   tokens: readonly string[],
-  themeVersion: number,
+  themeVersion: number
 ): Record<string, string> {
   const [colors, setColors] = useState<Record<string, string>>({});
 

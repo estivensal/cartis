@@ -35,8 +35,7 @@ export function Brush<T>(props: BrushProps<T>): ReactNode {
   });
 
   const xOf = (i: number) => pad + (n <= 1 ? 0 : (i / (n - 1)) * innerW);
-  const indexOf = (px: number) =>
-    n <= 1 ? 0 : Math.round(((px - pad) / innerW) * (n - 1));
+  const indexOf = (px: number) => (n <= 1 ? 0 : Math.round(((px - pad) / innerW) * (n - 1)));
 
   // Overview sparkline.
   let min = Infinity;
@@ -56,7 +55,7 @@ export function Brush<T>(props: BrushProps<T>): ReactNode {
   const pts = linePoints(
     data.map((r, i) => value(r, i)),
     xOf,
-    (v) => y(v),
+    (v) => y(v)
   );
   const fill = color ?? seriesVar(0);
 
@@ -101,7 +100,13 @@ export function Brush<T>(props: BrushProps<T>): ReactNode {
       role="slider"
       aria-label="Visible range"
     >
-      <path d={areaPath(pts, height - pad, "monotone")} fill={fill} fillOpacity={0.18} stroke={fill} strokeWidth={1} />
+      <path
+        d={areaPath(pts, height - pad, "monotone")}
+        fill={fill}
+        fillOpacity={0.18}
+        stroke={fill}
+        strokeWidth={1}
+      />
       {/* Dim the area outside the window. */}
       <rect x={0} y={0} width={left} height={height} className="ct-brush__mask" />
       <rect x={right} y={0} width={width - right} height={height} className="ct-brush__mask" />
@@ -114,8 +119,22 @@ export function Brush<T>(props: BrushProps<T>): ReactNode {
         className="ct-brush__window"
         onPointerDown={onPointerDown("move")}
       />
-      <rect x={left - 3} y={0} width={6} height={height} className="ct-brush__handle" onPointerDown={onPointerDown("left")} />
-      <rect x={right - 3} y={0} width={6} height={height} className="ct-brush__handle" onPointerDown={onPointerDown("right")} />
+      <rect
+        x={left - 3}
+        y={0}
+        width={6}
+        height={height}
+        className="ct-brush__handle"
+        onPointerDown={onPointerDown("left")}
+      />
+      <rect
+        x={right - 3}
+        y={0}
+        width={6}
+        height={height}
+        className="ct-brush__handle"
+        onPointerDown={onPointerDown("right")}
+      />
     </svg>
   );
 }

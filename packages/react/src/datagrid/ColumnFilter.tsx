@@ -14,14 +14,18 @@ export interface ColumnFilterInputProps {
  * filter values back to the store (`setColumnFilter`); the core does the
  * filtering. Intentionally minimal markup — restyle via the `ct-filter-*` classes.
  */
-export function ColumnFilterInput({ kind, value, options, onChange }: ColumnFilterInputProps): ReactNode {
+export function ColumnFilterInput({
+  kind,
+  value,
+  options,
+  onChange,
+}: ColumnFilterInputProps): ReactNode {
   switch (kind) {
     case "number":
     case "date": {
       const [min, max] = (value as [unknown, unknown] | undefined) ?? [null, null];
       const t = kind === "number" ? "number" : "date";
-      const parse = (s: string) =>
-        s === "" ? null : kind === "number" ? Number(s) : s;
+      const parse = (s: string) => (s === "" ? null : kind === "number" ? Number(s) : s);
       const toInput = (v: unknown) => (v == null ? "" : String(v));
       const set = (lo: unknown, hi: unknown) =>
         onChange(lo == null && hi == null ? null : [lo, hi]);

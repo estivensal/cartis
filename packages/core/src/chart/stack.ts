@@ -21,7 +21,7 @@ function num(v: number | null | undefined): number {
  * per series per row. The overall stacked maximum is `bands[last][row].top`.
  */
 export function stackSeries(
-  series: readonly (readonly (number | null | undefined)[])[],
+  series: readonly (readonly (number | null | undefined)[])[]
 ): StackBand[][] {
   const rowCount = series.reduce((m, s) => Math.max(m, s.length), 0);
   const running = new Array<number>(rowCount).fill(0);
@@ -33,7 +33,7 @@ export function stackSeries(
       const top = base + value;
       running[i] = top;
       return { base, top, value };
-    }),
+    })
   );
 }
 

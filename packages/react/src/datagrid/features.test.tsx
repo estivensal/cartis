@@ -1,4 +1,4 @@
-import { describe, it, expect, vi } from "vitest";
+import { describe, it, expect } from "vitest";
 import { render, screen, fireEvent, renderHook, act } from "@testing-library/react";
 import { DataGrid } from "./DataGrid";
 import { createColumnHelper } from "../table/columnHelper";
@@ -31,7 +31,7 @@ describe("DataGrid · master-detail", () => {
         columns={COLS}
         getRowId={(r) => r.id}
         renderRowDetail={(r) => <div data-testid="detail">detail for {r.name}</div>}
-      />,
+      />
     );
     expect(screen.queryByTestId("detail")).toBeNull();
     fireEvent.click(screen.getAllByLabelText("Expand row")[0]!);
@@ -41,7 +41,11 @@ describe("DataGrid · master-detail", () => {
 
 describe("DataGrid · tree data", () => {
   it("renders children when a parent is expanded", () => {
-    interface Node { id: number; name: string; children?: Node[] }
+    interface Node {
+      id: number;
+      name: string;
+      children?: Node[];
+    }
     const tree: Node[] = [{ id: 1, name: "Parent", children: [{ id: 2, name: "Child" }] }];
     render(
       <DataGrid<Node>
@@ -49,7 +53,7 @@ describe("DataGrid · tree data", () => {
         columns={[{ accessorKey: "name", header: "Name" }]}
         getRowId={(r) => r.id}
         getSubRows={(r) => r.children}
-      />,
+      />
     );
     expect(screen.queryByText("Child")).toBeNull();
     fireEvent.click(screen.getByLabelText("Expand"));
@@ -59,7 +63,10 @@ describe("DataGrid · tree data", () => {
 
 describe("DataGrid · column pinning", () => {
   it("applies the pin class to a pinned column header", () => {
-    const pinned: ReactColumnDef<Row>[] = [{ accessorKey: "name", header: "Company", pin: "left" }, ...COLS.slice(1)];
+    const pinned: ReactColumnDef<Row>[] = [
+      { accessorKey: "name", header: "Company", pin: "left" },
+      ...COLS.slice(1),
+    ];
     const { container } = render(<DataGrid data={DATA} columns={pinned} getRowId={(r) => r.id} />);
     expect(container.querySelector("th.ct-cell--pin-left")).toBeTruthy();
   });
@@ -67,7 +74,9 @@ describe("DataGrid · column pinning", () => {
 
 describe("DataGrid · grouping + footer", () => {
   it("groups by sector with counts and shows footer aggregates", () => {
-    render(<DataGrid data={DATA} columns={COLS} getRowId={(r) => r.id} groupBy={["sector"]} showFooter />);
+    render(
+      <DataGrid data={DATA} columns={COLS} getRowId={(r) => r.id} groupBy={["sector"]} showFooter />
+    );
     expect(screen.getByText("(2)")).toBeTruthy(); // Tech: 2
     expect(screen.getByText("800")).toBeTruthy(); // Σ revenue = 480+230+90
   });

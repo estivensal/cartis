@@ -25,11 +25,7 @@ export function toggleRow(sel: SelectionState, id: RowId): SelectionState {
 }
 
 /** Explicitly set a row's selected state. */
-export function setRowSelected(
-  sel: SelectionState,
-  id: RowId,
-  value: boolean,
-): SelectionState {
+export function setRowSelected(sel: SelectionState, id: RowId, value: boolean): SelectionState {
   return isSelected(sel, id) === value ? sel : toggleRow(sel, id);
 }
 
@@ -38,8 +34,7 @@ export function setRowSelected(
  * them all; otherwise select them all. Works in any regime.
  */
 export function togglePage(sel: SelectionState, pageIds: readonly RowId[]): SelectionState {
-  const allSelected =
-    pageIds.length > 0 && pageIds.every((id) => isSelected(sel, id));
+  const allSelected = pageIds.length > 0 && pageIds.every((id) => isSelected(sel, id));
   let next = sel;
   for (const id of pageIds) {
     next = setRowSelected(next, id, !allSelected);
@@ -72,7 +67,7 @@ export function selectAllRows(): SelectionState {
 export function selectedCount(
   sel: SelectionState,
   filteredIds: readonly RowId[],
-  total: number,
+  total: number
 ): number {
   if (sel.bulk === null) return sel.ids.size;
   if (sel.bulk === "all") return Math.max(0, total - sel.excluded.size);
@@ -86,7 +81,7 @@ export function selectedRows<T>(
   sel: SelectionState,
   allRows: readonly T[],
   filteredRows: readonly T[],
-  getRowId: (row: T) => RowId,
+  getRowId: (row: T) => RowId
 ): T[] {
   if (sel.bulk === "filtered") {
     return filteredRows.filter((r) => !sel.excluded.has(getRowId(r)));
