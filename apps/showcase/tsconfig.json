@@ -1,0 +1,20 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "noEmit": true,
+    "baseUrl": ".",
+    "types": [],
+    "paths": {
+      "@cartis/core": ["../../packages/core/src/index.ts"],
+      "@cartis/core/chart": ["../../packages/core/src/chart/index.ts"],
+      "@cartis/react": ["../../packages/react/src/index.ts"],
+      "@cartis/react/headless": ["../../packages/react/src/headless/index.ts"],
+      "@cartis/react/datagrid": ["../../packages/react/src/datagrid/index.ts"],
+      "@cartis/react/charts": ["../../packages/react/src/charts/index.ts"],
+      "@cartis/react/virtual": ["../../packages/react/src/virtual/index.ts"]
+    }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["dist", "node_modules"]
+}
